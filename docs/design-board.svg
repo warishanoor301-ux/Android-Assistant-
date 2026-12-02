@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="1840" viewBox="0 0 1220 1840" role="img" aria-labelledby="title desc"><title id="title">Android Assistant visual design board</title><desc id="desc">Nine proposed Android screens in charcoal, slate and teal. These are design concepts, not implemented features.</desc><rect width="1220" height="1840" fill="#090e11"/><text x="55" y="62" fill="#e8f0f0" font-family="sans-serif" font-size="27" font-weight="600">ANDROID ASSISTANT</text><text x="55" y="91" fill="#9baeb5" font-family="sans-serif" font-size="15">Visual direction · Concept only · Your Voice. Your Control.</text>
+<rect x="55" y="135" width="300" height="500" rx="28" fill="#0b1013" stroke="#304047"/>
+<text x="75" y="164" fill="#e8f0f0" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="start">9:41</text>
+<text x="321" y="164" fill="#9baeb5" font-family="sans-serif" font-size="10" font-weight="400" text-anchor="start">●</text>
+<circle cx="205" cy="340" r="42" fill="#151e23" stroke="#5ed7d1" stroke-width="1.5"/><rect x="199" y="326" width="12" height="21" rx="6" fill="none" stroke="#5ed7d1" stroke-width="2"/><path d="M 193 341 a 12 12 0 0 0 24 0 M 205 353 v 7 M 199 360 h 12" fill="none" stroke="#5ed7d1" stroke-width="2" stroke-linecap="round"/>
+<text x="205" y="431" fill="#e8f0f0" font-family="sans-serif" font-size="19" font-weight="600" text-anchor="middle">Android Assistant</text>
+<text x="205" y="457" fill="#9baeb5" font-family="sans-serif" font-size="12" font-weight="400" text-anchor="middle">Your Voice. Your Control.</text>
+<text x="205" y="658" fill="#9baeb5" font-family="sans-serif" font-size="14" font-weight="400" text-anchor="middle">01  Splash</text>
+<rect x="460" y="135" width="300" height="500" rx="28" fill="#0b1013" stroke="#304047"/>
+<text x="480" y="164" fill="#e8f0f0" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="start">9:41</text>
+<text x="726" y="164" fill="#9baeb5" font-family="sans-serif" font-size="10" font-weight="400" text-anchor="start">●</text>
+<text x="484" y="205" fill="#e8f0f0" font-family="sans-serif" font-size="17" font-weight="600" text-anchor="start">Good to see you.</text>
+<text x="710" y="205" fill="#9baeb5" font-family="sans-serif" font-size="18" font-weight="400" text-anchor="start">⚙</text>
+<circle cx="610" cy="335" r="42" fill="#151e23" stroke="#5ed7d1" stroke-width="1.5"/><rect x="604" y="321" width="12" height="21" rx="6" fill="none" stroke="#5ed7d1" stroke-width="2"/><path d="M 598 336 a 12 12 0 0 0 24 0 M 610 348 v 7 M 604 355 h 12" fill="none" stroke="#5ed7d1" stroke-width="2" stroke-linecap="round"/>
+<text x="610" y="414" fill="#e8f0f0" font-family="sans-serif" font-size="15" font-weight="600" text-anchor="middle">Ready when you are</text>
+<text x="610" y="436" fill="#9baeb5" font-family="sans-serif" font-size="12" font-weight="400" text-anchor="middle">Tap to speak</text>
+<text x="484" y="499" fill="#9baeb5" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="start">RECENT ACTIVITY</text>
+<rect x="484" y="515" width="252" height="66" rx="14" fill="#151e23" stroke="none"/>
+<text x="500" y="540" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">Your recent activity</text>
+<text x="500" y="562" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Appears here when enabled</text>
+<text x="610" y="658" fill="#9baeb5" font-family="sans-serif" font-size="14" font-weight="400" text-anchor="middle">02  Home</text>
+<rect x="865" y="135" width="300" height="500" rx="28" fill="#0b1013" stroke="#304047"/>
+<text x="885" y="164" fill="#e8f0f0" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="start">9:41</text>
+<text x="1131" y="164" fill="#9baeb5" font-family="sans-serif" font-size="10" font-weight="400" text-anchor="start">●</text>
+<text x="889" y="210" fill="#9baeb5" font-family="sans-serif" font-size="14" font-weight="400" text-anchor="start">Another app</text>
+<rect x="883" y="273" width="264" height="150" rx="18" fill="#151e23" stroke="#304047"/>
+<circle cx="921" cy="313" r="18" fill="#24373a"/>
+<text x="921" y="318" fill="#5ed7d1" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">●</text>
+<text x="953" y="309" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">Android Assistant</text>
+<text x="1108" y="309" fill="#9baeb5" font-family="sans-serif" font-size="18" font-weight="400" text-anchor="start">×</text>
+<text x="953" y="331" fill="#5ed7d1" font-family="sans-serif" font-size="12" font-weight="400" text-anchor="start">Listening…</text>
+<line x1="899" y1="350" x2="1131" y2="350" stroke="#304047"/>
+<text x="900" y="380" fill="#9baeb5" font-family="sans-serif" font-size="12" font-weight="400" text-anchor="start">What can I help with?</text>
+<text x="900" y="406" fill="#5ed7d1" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="start">EXPAND</text>
+<text x="1015" y="658" fill="#9baeb5" font-family="sans-serif" font-size="14" font-weight="400" text-anchor="middle">03  Floating assistant</text>
+<rect x="55" y="705" width="300" height="500" rx="28" fill="#0b1013" stroke="#304047"/>
+<text x="75" y="734" fill="#e8f0f0" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="start">9:41</text>
+<text x="321" y="734" fill="#9baeb5" font-family="sans-serif" font-size="10" font-weight="400" text-anchor="start">●</text>
+<text x="79" y="775" fill="#e8f0f0" font-family="sans-serif" font-size="17" font-weight="600" text-anchor="start">Listening</text>
+<text x="205" y="838" fill="#9baeb5" font-family="sans-serif" font-size="14" font-weight="400" text-anchor="middle">Speak now</text>
+<rect x="140" y="926.0" width="4" height="8" rx="2" fill="#5ed7d1" stroke="none"/>
+<rect x="152" y="922.0" width="4" height="16" rx="2" fill="#5ed7d1" stroke="none"/>
+<rect x="164" y="917.0" width="4" height="26" rx="2" fill="#5ed7d1" stroke="none"/>
+<rect x="176" y="922.5" width="4" height="15" rx="2" fill="#5ed7d1" stroke="none"/>
+<rect x="188" y="912.0" width="4" height="36" rx="2" fill="#5ed7d1" stroke="none"/>
+<rect x="200" y="902.5" width="4" height="55" rx="2" fill="#5ed7d1" stroke="none"/>
+<rect x="212" y="916.0" width="4" height="28" rx="2" fill="#5ed7d1" stroke="none"/>
+<rect x="224" y="906.0" width="4" height="48" rx="2" fill="#5ed7d1" stroke="none"/>
+<rect x="236" y="917.5" width="4" height="25" rx="2" fill="#5ed7d1" stroke="none"/>
+<rect x="248" y="922.0" width="4" height="16" rx="2" fill="#5ed7d1" stroke="none"/>
+<rect x="260" y="926.0" width="4" height="8" rx="2" fill="#5ed7d1" stroke="none"/>
+<text x="205" y="1015" fill="#9baeb5" font-family="sans-serif" font-size="12" font-weight="400" text-anchor="middle">Microphone is active</text>
+<rect x="137" y="1075" width="136" height="42" rx="12" fill="#151e23" stroke="#304047"/>
+<text x="205" y="1101" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">Cancel</text>
+<text x="205" y="1228" fill="#9baeb5" font-family="sans-serif" font-size="14" font-weight="400" text-anchor="middle">04  Listening</text>
+<rect x="460" y="705" width="300" height="500" rx="28" fill="#0b1013" stroke="#304047"/>
+<text x="480" y="734" fill="#e8f0f0" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="start">9:41</text>
+<text x="726" y="734" fill="#9baeb5" font-family="sans-serif" font-size="10" font-weight="400" text-anchor="start">●</text>
+<text x="484" y="775" fill="#e8f0f0" font-family="sans-serif" font-size="17" font-weight="600" text-anchor="start">Conversation</text>
+<rect x="544" y="807" width="192" height="60" rx="14" fill="#202d33" stroke="none"/>
+<text x="560" y="832" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="400" text-anchor="start">What is machine</text>
+<text x="560" y="851" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="400" text-anchor="start">learning?</text>
+<rect x="484" y="890" width="252" height="110" rx="14" fill="#151e23" stroke="none"/>
+<text x="500" y="916" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="400" text-anchor="start">Machine learning is a</text>
+<text x="500" y="936" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="400" text-anchor="start">way for computers to</text>
+<text x="500" y="956" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="400" text-anchor="start">learn from data.</text>
+<text x="500" y="985" fill="#9baeb5" font-family="sans-serif" font-size="10" font-weight="400" text-anchor="start">AI-generated explanation</text>
+<rect x="484" y="1129" width="252" height="42" rx="12" fill="#151e23" stroke="#304047"/>
+<text x="500" y="1155" fill="#9baeb5" font-family="sans-serif" font-size="12" font-weight="400" text-anchor="start">Type a message…</text>
+<text x="610" y="1228" fill="#9baeb5" font-family="sans-serif" font-size="14" font-weight="400" text-anchor="middle">05  AI response</text>
+<rect x="865" y="705" width="300" height="500" rx="28" fill="#0b1013" stroke="#304047"/>
+<text x="885" y="734" fill="#e8f0f0" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="start">9:41</text>
+<text x="1131" y="734" fill="#9baeb5" font-family="sans-serif" font-size="10" font-weight="400" text-anchor="start">●</text>
+<text x="889" y="775" fill="#e8f0f0" font-family="sans-serif" font-size="17" font-weight="600" text-anchor="start">Search</text>
+<rect x="889" y="797" width="252" height="44" rx="12" fill="#151e23" stroke="#304047"/>
+<text x="905" y="824" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="400" text-anchor="start">Kotlin tutorials</text>
+<text x="889" y="874" fill="#9baeb5" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="start">RESULTS</text>
+<rect x="889" y="889" width="252" height="70" rx="14" fill="#151e23" stroke="none"/>
+<text x="905" y="914" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">Result title</text>
+<text x="905" y="936" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Source · snippet and link</text>
+<rect x="889" y="971" width="252" height="70" rx="14" fill="#151e23" stroke="none"/>
+<text x="905" y="996" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">Result title</text>
+<text x="905" y="1018" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Source · snippet and link</text>
+<text x="889" y="1075" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Only real retrieved results</text>
+<text x="1015" y="1228" fill="#9baeb5" font-family="sans-serif" font-size="14" font-weight="400" text-anchor="middle">06  Internet search</text>
+<rect x="55" y="1275" width="300" height="500" rx="28" fill="#0b1013" stroke="#304047"/>
+<text x="75" y="1304" fill="#e8f0f0" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="start">9:41</text>
+<text x="321" y="1304" fill="#9baeb5" font-family="sans-serif" font-size="10" font-weight="400" text-anchor="start">●</text>
+<text x="79" y="1345" fill="#e8f0f0" font-family="sans-serif" font-size="17" font-weight="600" text-anchor="start">History</text>
+<rect x="79" y="1371" width="62" height="30" rx="15" fill="#203c3d" stroke="none"/>
+<text x="110" y="1391" fill="#5ed7d1" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">All</text>
+<text x="161" y="1391" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Commands</text>
+<text x="257" y="1391" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Searches</text>
+<rect x="79" y="1430" width="252" height="73" rx="14" fill="#151e23" stroke="none"/>
+<text x="95" y="1455" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">Recent activity</text>
+<text x="95" y="1477" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Date · status</text>
+<rect x="79" y="1515" width="252" height="73" rx="14" fill="#151e23" stroke="none"/>
+<text x="95" y="1540" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">Recent conversation</text>
+<text x="95" y="1562" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Date · status</text>
+<text x="79" y="1635" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Saved only when enabled</text>
+<text x="205" y="1798" fill="#9baeb5" font-family="sans-serif" font-size="14" font-weight="400" text-anchor="middle">07  History</text>
+<rect x="460" y="1275" width="300" height="500" rx="28" fill="#0b1013" stroke="#304047"/>
+<text x="480" y="1304" fill="#e8f0f0" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="start">9:41</text>
+<text x="726" y="1304" fill="#9baeb5" font-family="sans-serif" font-size="10" font-weight="400" text-anchor="start">●</text>
+<text x="484" y="1345" fill="#e8f0f0" font-family="sans-serif" font-size="17" font-weight="600" text-anchor="start">Permissions</text>
+<text x="484" y="1374" fill="#9baeb5" font-family="sans-serif" font-size="12" font-weight="400" text-anchor="start">Access only when you need it.</text>
+<text x="484" y="1423" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">Microphone</text>
+<text x="484" y="1444" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Voice commands</text>
+<text x="736" y="1428" fill="#9baeb5" font-family="sans-serif" font-size="20" font-weight="400" text-anchor="end">›</text>
+<line x1="484" y1="1460" x2="736" y2="1460" stroke="#304047"/>
+<text x="484" y="1498" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">Notifications</text>
+<text x="484" y="1519" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Reminder alerts</text>
+<text x="736" y="1503" fill="#9baeb5" font-family="sans-serif" font-size="20" font-weight="400" text-anchor="end">›</text>
+<line x1="484" y1="1535" x2="736" y2="1535" stroke="#304047"/>
+<text x="484" y="1573" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">Display over apps</text>
+<text x="484" y="1594" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Floating assistant</text>
+<text x="736" y="1578" fill="#9baeb5" font-family="sans-serif" font-size="20" font-weight="400" text-anchor="end">›</text>
+<line x1="484" y1="1610" x2="736" y2="1610" stroke="#304047"/>
+<text x="484" y="1648" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">Accessibility</text>
+<text x="484" y="1669" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Optional interactions</text>
+<text x="736" y="1653" fill="#9baeb5" font-family="sans-serif" font-size="20" font-weight="400" text-anchor="end">›</text>
+<line x1="484" y1="1685" x2="736" y2="1685" stroke="#304047"/>
+<text x="610" y="1798" fill="#9baeb5" font-family="sans-serif" font-size="14" font-weight="400" text-anchor="middle">08  Permission Center</text>
+<rect x="865" y="1275" width="300" height="500" rx="28" fill="#0b1013" stroke="#304047"/>
+<text x="885" y="1304" fill="#e8f0f0" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="start">9:41</text>
+<text x="1131" y="1304" fill="#9baeb5" font-family="sans-serif" font-size="10" font-weight="400" text-anchor="start">●</text>
+<text x="889" y="1345" fill="#e8f0f0" font-family="sans-serif" font-size="17" font-weight="600" text-anchor="start">Settings</text>
+<text x="889" y="1398" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">Voice preferences</text>
+<text x="889" y="1419" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Language and speech</text>
+<text x="1141" y="1403" fill="#9baeb5" font-family="sans-serif" font-size="20" font-weight="400" text-anchor="end">›</text>
+<line x1="889" y1="1435" x2="1141" y2="1435" stroke="#304047"/>
+<text x="889" y="1473" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">Privacy</text>
+<text x="889" y="1494" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Your data and controls</text>
+<text x="1141" y="1478" fill="#9baeb5" font-family="sans-serif" font-size="20" font-weight="400" text-anchor="end">›</text>
+<line x1="889" y1="1510" x2="1141" y2="1510" stroke="#304047"/>
+<text x="889" y="1548" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">Permissions</text>
+<text x="889" y="1569" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Manage access</text>
+<text x="1141" y="1553" fill="#9baeb5" font-family="sans-serif" font-size="20" font-weight="400" text-anchor="end">›</text>
+<line x1="889" y1="1585" x2="1141" y2="1585" stroke="#304047"/>
+<text x="889" y="1623" fill="#e8f0f0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">About</text>
+<text x="889" y="1644" fill="#9baeb5" font-family="sans-serif" font-size="11" font-weight="400" text-anchor="start">Version and information</text>
+<text x="1141" y="1628" fill="#9baeb5" font-family="sans-serif" font-size="20" font-weight="400" text-anchor="end">›</text>
+<line x1="889" y1="1660" x2="1141" y2="1660" stroke="#304047"/>
+<text x="1015" y="1798" fill="#9baeb5" font-family="sans-serif" font-size="14" font-weight="400" text-anchor="middle">09  Settings</text>
+</svg>
