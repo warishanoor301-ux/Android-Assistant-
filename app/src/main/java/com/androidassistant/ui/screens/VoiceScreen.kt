@@ -28,6 +28,9 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.androidassistant.commands.CommandViewModel
+import com.androidassistant.commands.DeviceCommand
+import com.androidassistant.commands.classifyDeviceCommand
+import java.util.Locale
 import com.androidassistant.commands.ResultKind
 import com.androidassistant.ui.theme.Accent
 import com.androidassistant.ui.theme.Background
@@ -38,7 +41,7 @@ import com.androidassistant.voice.RecognitionPhase
 import com.androidassistant.voice.VoiceViewModel
 
 @Composable
-fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit, onAskGemini: (String) -> Unit) {
+fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -46,6 +49,8 @@ fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit, onAskGemini: (Str
     val command by commandViewModel.uiState.collectAsStateWithLifecycle()
     var showExplanation by remember { mutableStateOf(false) }
     var showSettingsLink by remember { mutableStateOf(false) }
+    var confirmation by remember { mutableStateOf<String?>(null) }
+    var onDeviceOnly by remember { mutableStateOf(true) }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         showSettingsLink = !granted
         if (granted) viewModel.permissionGranted() else viewModel.permissionDenied()
@@ -66,7 +71,7 @@ fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit, onAskGemini: (Str
         AlertDialog(
             onDismissRequest = { showExplanation = false },
             title = { Text("Use your microphone?") },
-            text = { Text("Android Assistant uses the microphone only when you start a voice session. Your device's speech recognition service processes the audio and may send it over the internet. The app does not save audio. You can cancel or revoke access in system settings.") },
+            text = { Text("Android Assistant uses the microphone only when you start a voice session. When on-device mode is off, your device's speech recognition service processes the audio and may send it over the internet. The app does not save audio. You can cancel or revoke access in system settings.") },
             confirmButton = {
                 TextButton(onClick = {
                     showExplanation = false
@@ -74,6 +79,16 @@ fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit, onAskGemini: (Str
                 }) { Text("Continue") }
             },
             dismissButton = { TextButton(onClick = { showExplanation = false }) { Text("Not now") } },
+        )
+    }
+
+    confirmation?.let { description ->
+        AlertDialog(
+            onDismissRequest = { confirmation = null },
+            title = { Text("Confirm clock request") },
+            text = { Text("$description The clock app may set or start it immediately. Continue?") },
+            confirmButton = { TextButton(onClick = { confirmation = null; commandViewModel.execute() }) { Text("Continue") } },
+            dismissButton = { TextButton(onClick = { confirmation = null }) { Text("Cancel") } },
         )
     }
 
@@ -89,8 +104,13 @@ fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit, onAskGemini: (Str
         Spacer(Modifier.height(12.dp))
         Text(state.message, style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(12.dp))
-        Text("One session at a time. The device speech service may send audio online. No wake word or background listening yet.", color = Muted, style = MaterialTheme.typography.bodyMedium)
-        Spacer(Modifier.height(28.dp))
+        Text("On-device recognition requires a supported Android 12+ service and language. If unavailable, type commands or choose the device speech service, which may send audio online.", color = Muted, style = MaterialTheme.typography.bodyMedium)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(checked = onDeviceOnly, onCheckedChange = { onDeviceOnly = it }, enabled = !active)
+            Text("On-device recognition only", style = MaterialTheme.typography.bodyMedium)
+        }
+        Text("One session at a time; no wake word or background listening yet.", color = Muted, style = MaterialTheme.typography.bodySmall)
+        Spacer(Modifier.height(20.dp))
         if (active) {
             OutlinedButton(onClick = viewModel::cancelListening, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp), border = BorderStroke(1.dp, Outline)) {
                 Text("Cancel listening")
@@ -99,7 +119,7 @@ fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit, onAskGemini: (Str
             Button(onClick = {
                 if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
                     showSettingsLink = false
-                    viewModel.startListening()
+                    viewModel.startListening(onDeviceOnly)
                 } else {
                     showExplanation = true
                 }
@@ -143,15 +163,11 @@ fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit, onAskGemini: (Str
         Spacer(Modifier.height(28.dp))
         Text("LOCAL COMMANDS", color = Muted, style = MaterialTheme.typography.labelMedium)
         Spacer(Modifier.height(8.dp))
-        Text("Try “what time is it”, “battery level”, “open Wi-Fi settings”, “open dialer”, “open app YouTube”, or “media volume up”. Typed commands work offline; recognition may need internet.", color = Muted, style = MaterialTheme.typography.bodyMedium)
+        Text("Try “call 03001234567”, “set alarm for 7:30 am”, “set timer for 10 minutes”, “open YouTube”, or “turn on flashlight”. Typed commands work offline; recognition may need internet.", color = Muted, style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(16.dp))
         if (state.isFinal && !active) {
             OutlinedButton(onClick = { commandViewModel.setInput(state.transcript) }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
                 Text("Use transcript as command")
-            }
-            Spacer(Modifier.height(8.dp))
-            OutlinedButton(onClick = { onAskGemini(state.transcript) }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
-                Text("Ask Gemini about transcript")
             }
             Spacer(Modifier.height(8.dp))
         }
@@ -163,7 +179,13 @@ fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit, onAskGemini: (Str
             singleLine = true,
         )
         Spacer(Modifier.height(12.dp))
-        Button(onClick = commandViewModel::execute, enabled = !active && command.input.isNotBlank(), modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) {
+        Button(onClick = {
+            when (val action = classifyDeviceCommand(command.input)) {
+                is DeviceCommand.SetAlarm -> confirmation = "Request an alarm at ${String.format(Locale.ROOT, "%02d:%02d", action.hour, action.minute)}."
+                is DeviceCommand.SetTimer -> confirmation = "Request a timer for ${action.seconds} seconds."
+                else -> commandViewModel.execute()
+            }
+        }, enabled = !active && command.input.isNotBlank(), modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) {
             Text("Run locally")
         }
         command.result?.let { result ->
@@ -191,7 +213,7 @@ fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit, onAskGemini: (Str
             TextButton(onClick = { viewModel.stopSpeaking(); commandViewModel.clear() }, modifier = Modifier.fillMaxWidth()) { Text("Clear command and response") }
         }
         Spacer(Modifier.height(16.dp))
-        Text("Only listed local actions are supported. Wi-Fi and Bluetooth changes are made in system settings.", color = Muted, style = MaterialTheme.typography.bodySmall)
+        Text("Calls and messages require your action in another app. Alarms and timers are handled by your clock app. Wi-Fi and Bluetooth changes are made in system settings.", color = Muted, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(24.dp))
     }
 }

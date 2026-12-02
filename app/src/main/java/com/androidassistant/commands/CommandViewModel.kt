@@ -24,13 +24,29 @@ class CommandViewModel(application: Application) : AndroidViewModel(application)
     fun execute() {
         val input = state.value.input
         val action = classifyDeviceCommand(input)
-        val result = if (action == null) executor.execute(input) else {
+        val result = if (action == null) executor.execute(input) else if (action is DeviceCommand.Clarify) {
+            CommandResult(ResultKind.CLARIFICATION, action.message)
+        } else {
             try {
                 val message = when (action) {
                     DeviceCommand.Settings -> deviceActions.openSettings()
                     DeviceCommand.Wifi -> deviceActions.openWifiSettings()
                     DeviceCommand.Bluetooth -> deviceActions.openBluetoothSettings()
+                    DeviceCommand.AirplaneSettings -> deviceActions.openAirplaneSettings()
+                    DeviceCommand.DisplaySettings -> deviceActions.openDisplaySettings()
+                    DeviceCommand.SoundSettings -> deviceActions.openSoundSettings()
+                    DeviceCommand.LocationSettings -> deviceActions.openLocationSettings()
                     DeviceCommand.Dialer -> deviceActions.openDialer()
+                    DeviceCommand.Messages -> deviceActions.openMessages()
+                    DeviceCommand.AlarmScreen -> deviceActions.openAlarmScreen()
+                    DeviceCommand.TimerScreen -> deviceActions.openTimerScreen()
+                    DeviceCommand.FlashlightOn -> deviceActions.setFlashlight(true)
+                    DeviceCommand.FlashlightOff -> deviceActions.setFlashlight(false)
+                    is DeviceCommand.Dial -> deviceActions.prepareDial(action.number)
+                    is DeviceCommand.ComposeMessage -> deviceActions.prepareMessage(action.number)
+                    is DeviceCommand.SetAlarm -> deviceActions.setAlarm(action.hour, action.minute)
+                    is DeviceCommand.SetTimer -> deviceActions.setTimer(action.seconds)
+                    is DeviceCommand.Clarify -> action.message
                     DeviceCommand.VolumeUp -> deviceActions.adjustMediaVolume(true)
                     DeviceCommand.VolumeDown -> deviceActions.adjustMediaVolume(false)
                     is DeviceCommand.OpenApp -> deviceActions.openAppByName(action.name)

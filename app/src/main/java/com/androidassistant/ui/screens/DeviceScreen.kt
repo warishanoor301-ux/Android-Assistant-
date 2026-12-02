@@ -31,11 +31,22 @@ fun DeviceScreen(viewModel: DeviceViewModel, onBack: () -> Unit) {
                 Text("Phone & apps", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             }
         }
-        item { Text("Open system screens to make changes yourself. The dialer never places a call automatically.", color = Muted, style = MaterialTheme.typography.bodyMedium) }
+        item { Text("Open system screens to make changes yourself. Calls and messages are confirmed in your phone apps.", color = Muted, style = MaterialTheme.typography.bodyMedium) }
         item { OutlinedButton(onClick = viewModel::openSettings, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) { Text("System settings") } }
         item { OutlinedButton(onClick = viewModel::openWifi, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) { Text("Wi-Fi settings") } }
         item { OutlinedButton(onClick = viewModel::openBluetooth, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) { Text("Bluetooth settings") } }
         item { OutlinedButton(onClick = viewModel::openDialer, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) { Text("Open dialer") } }
+        item { OutlinedButton(onClick = viewModel::openMessages, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) { Text("Compose message") } }
+        item { OutlinedButton(onClick = viewModel::openAlarm, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) { Text("Open alarm setup") } }
+        item { OutlinedButton(onClick = viewModel::openTimer, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) { Text("Open timer setup") } }
+        item { OutlinedButton(onClick = viewModel::openAirplane, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) { Text("Airplane mode settings") } }
+        item { OutlinedButton(onClick = viewModel::openDisplay, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) { Text("Display & brightness settings") } }
+        item { OutlinedButton(onClick = viewModel::openSound, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) { Text("Sound settings") } }
+        item { OutlinedButton(onClick = viewModel::openLocation, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) { Text("Location settings") } }
+        item { Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlinedButton(onClick = viewModel::flashlightOn, modifier = Modifier.weight(1f), shape = RoundedCornerShape(16.dp)) { Text("Flashlight on") }
+            OutlinedButton(onClick = viewModel::flashlightOff, modifier = Modifier.weight(1f), shape = RoundedCornerShape(16.dp)) { Text("Flashlight off") }
+        } }
         item { Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(onClick = viewModel::volumeDown, modifier = Modifier.weight(1f), shape = RoundedCornerShape(16.dp)) { Text("Media −") }
             OutlinedButton(onClick = viewModel::volumeUp, modifier = Modifier.weight(1f), shape = RoundedCornerShape(16.dp)) { Text("Media +") }

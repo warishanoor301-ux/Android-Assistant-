@@ -3,6 +3,7 @@ package com.androidassistant.voice
 import android.app.Application
 import android.content.Intent
 import android.os.Bundle
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.speech.RecognitionListener
@@ -75,22 +76,34 @@ class VoiceViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /** Caller must check RECORD_AUDIO permission immediately before invoking. */
-    fun startListening() {
+    fun startListening(onDeviceOnly: Boolean) {
         if (state.value.phase != RecognitionPhase.IDLE) return
         stopSpeaking()
-        if (!SpeechRecognizer.isRecognitionAvailable(getApplication())) {
-            state.update { it.copy(message = "No speech recognition service is available on this device.") }
+        try {
+            if (onDeviceOnly && (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !SpeechRecognizer.isOnDeviceRecognitionAvailable(getApplication()))) {
+                state.update { it.copy(message = "On-device speech recognition is unavailable. Type a command or choose the device speech service.") }
+                return
+            }
+            if (!onDeviceOnly && !SpeechRecognizer.isRecognitionAvailable(getApplication())) {
+                state.update { it.copy(message = "No speech recognition service is available on this device.") }
+                return
+            }
+        } catch (_: RuntimeException) {
+            state.update { it.copy(message = "Could not check speech recognition availability on this device.") }
             return
         }
         val currentSession = ++session
         try {
-            val engine = SpeechRecognizer.createSpeechRecognizer(getApplication())
+            val engine = if (onDeviceOnly && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                SpeechRecognizer.createOnDeviceSpeechRecognizer(getApplication())
+            } else SpeechRecognizer.createSpeechRecognizer(getApplication())
             recognizer = engine
             engine.setRecognitionListener(listenerFor(currentSession))
             state.update { it.copy(phase = RecognitionPhase.STARTING, transcript = "", isFinal = false, message = "Starting microphone…") }
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                 putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+                if (onDeviceOnly) putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
                 putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
             }
             engine.startListening(intent)

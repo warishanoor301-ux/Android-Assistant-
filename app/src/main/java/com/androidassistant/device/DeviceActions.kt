@@ -5,6 +5,11 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
+import android.hardware.camera2.CameraAccessException
+import android.hardware.camera2.CameraCharacteristics
+import android.hardware.camera2.CameraManager
+import android.net.Uri
+import android.provider.AlarmClock
 import android.provider.Settings
 import java.util.Locale
 
@@ -54,6 +59,44 @@ class DeviceActions(private val context: Context) {
             "Media volume control is unavailable on this device."
         }
     }
+
+    /** Asks the system to set the torch; other apps or camera usage may change it later. */
+    fun setFlashlight(enabled: Boolean): String {
+        return try {
+            val camera = context.getSystemService(Context.CAMERA_SERVICE) as? CameraManager
+                ?: return "Flashlight is unavailable on this device."
+            val cameras = camera.cameraIdList.filter { id ->
+                camera.getCameraCharacteristics(id).get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true
+            }
+            val id = cameras.firstOrNull { id ->
+                camera.getCameraCharacteristics(id).get(CameraCharacteristics.LENS_FACING) == CameraCharacteristics.LENS_FACING_BACK
+            } ?: cameras.firstOrNull() ?: return "No flashlight is available on this device."
+            camera.setTorchMode(id, enabled)
+            "Requested flashlight ${if (enabled) "on" else "off"}. Other apps or camera use may change it."
+        } catch (_: CameraAccessException) {
+            "Flashlight is unavailable or the camera is in use."
+        } catch (_: SecurityException) {
+            "Android did not allow flashlight access on this device."
+        } catch (_: RuntimeException) {
+            "Flashlight is unavailable on this device."
+        }
+    }
+
+    fun prepareDial(number: String): String = open(Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", number, null)), "Opened a dial request. Review the number and place the call in the dialer.")
+    fun prepareMessage(number: String): String = open(Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", number, null)), "Opened a message request. Write and send it in your messaging app.")
+    fun openMessages(): String = open(Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:")), "Requested Android to open a messaging app.")
+    fun openAlarmScreen(): String = open(Intent(AlarmClock.ACTION_SET_ALARM), "Requested the clock app's alarm screen. No alarm status was returned.")
+    fun openTimerScreen(): String = open(Intent(AlarmClock.ACTION_SET_TIMER), "Requested the clock app's timer screen. No timer status was returned.")
+    fun setAlarm(hour: Int, minute: Int): String = open(Intent(AlarmClock.ACTION_SET_ALARM)
+        .putExtra(AlarmClock.EXTRA_HOUR, hour).putExtra(AlarmClock.EXTRA_MINUTES, minute)
+        .putExtra(AlarmClock.EXTRA_SKIP_UI, false), "Alarm request sent to the clock app; check the clock app to verify it was set.")
+    fun setTimer(seconds: Int): String = open(Intent(AlarmClock.ACTION_SET_TIMER)
+        .putExtra(AlarmClock.EXTRA_LENGTH, seconds).putExtra(AlarmClock.EXTRA_SKIP_UI, false),
+        "Timer request sent to the clock app; check the clock app to verify it started.")
+    fun openAirplaneSettings(): String = open(Intent(Settings.ACTION_AIRPLANE_MODE_SETTINGS), "Requested airplane mode settings. Change it there.")
+    fun openDisplaySettings(): String = open(Intent(Settings.ACTION_DISPLAY_SETTINGS), "Requested display settings. Change brightness there.")
+    fun openSoundSettings(): String = open(Intent(Settings.ACTION_SOUND_SETTINGS), "Requested sound settings.")
+    fun openLocationSettings(): String = open(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS), "Requested location settings. Change it there.")
 
     fun openSettings(): String = open(Intent(Settings.ACTION_SETTINGS), "Requested Android to open settings.")
     fun openWifiSettings(): String = open(Intent(Settings.ACTION_WIFI_SETTINGS), "Requested Android to open Wi-Fi settings. Change Wi-Fi there.")

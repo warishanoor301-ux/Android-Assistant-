@@ -2,30 +2,47 @@
 
 **Your Voice. Your Control.**
 
-A native Kotlin / Jetpack Compose Android assistant. This is a **development preview of Phases 1–5**, not a finished assistant. It has manual voice, time/date/battery utilities, selected Android actions and an optional Gemini conversation. **No Android build or device test has been performed yet** in the development environment.
+This is a native Kotlin / Jetpack Compose Android assistant under development. The current preview focuses on **local phone tasks**. It is not a complete phone controller and has **not yet been built or tested on an Android device** in the development environment.
+
+At your request, the separate Gemini screen, integration, key entry, and app internet permission have been removed. A future online AI may be integrated into Android Assistant itself, after the offline features are verified and its architecture and consent are agreed. No Gemini API or other AI provider is currently connected.
 
 ## Open in Android Studio
 
-1. Download the current branch ZIP and extract it, or clone the repository. Open the extracted **root folder** containing `settings.gradle.kts` in Android Studio.
-2. Use a recent stable Android Studio compatible with Android Gradle Plugin 8.7.3. Choose **JDK 17** under Settings → Build, Execution, Deployment → Build Tools → Gradle, and install Android SDK Platform 35 and requested build tools. Sync requires internet.
-3. Select the `app` run configuration and an emulator or phone running **Android 8.0 / API 26 or later**. Press Run. A real phone is recommended to test speech, apps and volume.
+1. Download the current branch ZIP and extract it, or clone it. Open the extracted **root folder** containing `settings.gradle.kts` in Android Studio.
+2. Use a recent stable Android Studio compatible with Android Gradle Plugin 8.7.3. Choose **JDK 17** under Settings → Build, Execution, Deployment → Build Tools → Gradle, and install Android SDK Platform 35 and the requested build tools. Gradle sync needs internet access.
+3. Select the `app` run configuration and an emulator or phone running **Android 8.0 / API 26 or later**. Press Run. A real phone is recommended for testing speech, flashlight, calling and system apps.
 4. Build a debug APK with **Build → Build Bundle(s) / APK(s) → Build APK(s)** or `./gradlew assembleDebug` (Windows: `gradlew.bat assembleDebug`). Output: `app/build/outputs/apk/debug/app-debug.apk`. Run unit tests with `./gradlew testDebugUnitTest` (Windows: `gradlew.bat testDebugUnitTest`).
 
-Do not commit `local.properties`, signing keys or API secrets. Keep debug builds and keys private.
+## Current local tasks
 
-## What you can try
+Open **Voice** to type a command or explicitly run a final voice transcript. Examples are deliberately limited English patterns, not general natural-language understanding:
 
-- **Voice:** tap Open voice → Start listening, read the explanation, then grant microphone permission. After granting, tap Start listening again. Review a transcript before using it. Android's speech service may send audio online; this app does not save audio.
-- **Local commands:** type or use a final transcript, then tap Run locally. Try `what time is it`, `what is the date`, `battery level`, `open settings`, `open Wi-Fi settings`, `open Bluetooth settings`, `open dialer`, `open app YouTube`, or `media volume up`. App names must match a visible launcher label exactly; these rules are deliberately limited. Typed commands work without internet.
-- **Phone & apps:** browse launcher-visible apps and open one, open system/Wi-Fi/Bluetooth settings or the dialer, and adjust media volume. Wi-Fi/Bluetooth changes happen in system settings. The dialer does not place a call; no messages are sent. Android/OEM restrictions, app visibility and fixed-volume devices can limit actions.
-- **Gemini:** on the Gemini screen, enter **your own** API key in the app (never in chat or source code), enter a question and tap Review & send. Each request asks for confirmation. The default model is `gemini-3.5-flash-lite`; access, quota and availability depend on your Google project and region. The app has no embedded free key and cannot guarantee free usage: check your account, free-tier limits, pricing and billing before use. Gemini responses can be wrong and are not automatically used to control the phone. You can also choose a final voice transcript as a prompt, then review and confirm it before sending.
+| Task | Example | What happens |
+|---|---|---|
+| Time / date / battery | `what time is it`, `what is the date`, `battery level` | Reads local device information. |
+| Apps | `open YouTube` or `open app YouTube` | Opens a uniquely matching, visible launcher app. Otherwise choose from **Phone & apps**. |
+| Calls | `call 03001234567` | Opens the dialer with a validated number. **You place the call**; the app does not directly call. Contact names are not supported yet. |
+| Messages | `text 03001234567` | Opens a messaging app addressed to that number. **You write and send** the message. |
+| Alarm | `set alarm for 7:30 am` or `set alarm for 19:30` | Shows a confirmation then requests an alarm in the clock app. The clock app may set it immediately; verify there. Dates and repeating alarms are not supported. |
+| Timer | `set timer for 10 minutes` | Shows a confirmation then requests a timer in the clock app. The clock app may start it immediately; verify there. |
+| Flashlight | `turn on flashlight`, `turn off flashlight` | Requests torch mode where supported; availability can change if the camera is busy. |
+| Volume | `media volume up`, `media volume down` | Adjusts media volume if permitted and not fixed. |
+| Settings | `open settings`, `open Wi-Fi settings`, `open Bluetooth settings`, `open airplane mode settings`, `open display settings`, `open sound settings`, `open location settings` | Opens the relevant system screen; **you change protected settings**. |
 
-Get a key and review the current terms using [Google AI Studio](https://aistudio.google.com/), [Gemini API quickstart](https://ai.google.dev/gemini-api/docs/quickstart), [pricing](https://ai.google.dev/gemini-api/docs/pricing), and [available regions](https://ai.google.dev/gemini-api/docs/available-regions). Key creation or billing setup is your decision. Do not paste credentials into GitHub or this chat.
+You can also use the buttons and searchable launcher-app list under **Phone & apps**. Android's app-visibility restrictions mean this is not necessarily every installed app. Phone, messaging, clock and torch support vary by device; absent handlers and hardware should be reported rather than faked. The clock app may decide how to handle an alarm/timer request. Never rely on a requested alarm without checking it in that app.
 
-## Privacy and limitations
+## Voice, offline behavior and privacy
 
-The Gemini key and conversation are kept in app memory only, not written to source code or persistent storage, and are cleared when you leave the Gemini screen or rotate it. **Clear key & conversation** also cancels an active request. An app-side key is not as secure as a backend: a compromised or debugged device can expose it. Use a restricted, non-production key and revoke it if exposed. The prompt and up to four previous exchanges are sent over HTTPS to Google after your confirmation; Google's free-tier data-use terms may permit use to improve its products. Do not send sensitive information. The app does not upload local app lists, audio or other device data to Gemini automatically. Speech recognition is a separate service with its own data practices.
+Typed local commands do not require internet. Voice uses Android SpeechRecognizer and may not be available offline on every device. **On-device recognition only** is selected by default; it needs Android 12+ and a compatible installed on-device recognition service/language. If unavailable, type instead or explicitly uncheck it to use the device's default speech service, which may send audio online. The app does not record in the background or save audio. Text-to-speech depends on an installed engine and language.
 
-Android does **not** allow a regular third-party app to control the entire device without restrictions. This preview does not implement wake words, overlays, flashlight, direct calls or messages, notification reading, accessibility automation, real web search, reminders or Room history. An AI answer cannot execute commands. Permission, device, OS and policy restrictions still apply.
+Microphone permission is requested only after you choose voice and read the explanation. `SET_ALARM` is a normal permission for asking an existing clock app to set an alarm or timer; this is not special exact-alarm access. No internet, contacts, direct-call, SMS, camera or overlay permission is declared. Command text and transcripts remain in memory and can be cleared; they are not saved as history.
 
-See [architecture and permission matrix](docs/ARCHITECTURE.md), [UX plan](docs/UX-PLAN.md), [design board](docs/design-board.svg) and [combined testing checklist](docs/TESTING.md). Phases 1–5 require Android Studio and real-device verification before approval; no test results are claimed.
+A normal third-party Android app cannot control every phone function or bypass user permissions. This preview does not yet implement contact-name calling, direct call/SMS sending, wake words, background listening, overlays, notification reading, accessibility automation, local reminders, history, web search, or online AI. More tasks can be added incrementally after testing.
+
+## Documents and testing
+
+- [Architecture, restrictions, permissions, and roadmap](docs/ARCHITECTURE.md)
+- [Screen-by-screen UX plan](docs/UX-PLAN.md) and [concept design board](docs/design-board.svg)
+- [Combined testing checklist and current status](docs/TESTING.md)
+
+The development sandbox has neither Java nor the Android SDK. **Gradle sync, compilation, unit tests, APK generation and device testing have not been run here.** Please run the checklist and share exact errors before the next phase.
