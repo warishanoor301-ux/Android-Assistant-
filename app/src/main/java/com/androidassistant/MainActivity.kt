@@ -2,17 +2,20 @@ package com.androidassistant
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.androidassistant.data.preferences.OnboardingPreferences
 import com.androidassistant.ui.screens.HomeScreen
 import com.androidassistant.ui.screens.OnboardingScreen
 import com.androidassistant.ui.screens.SettingsScreen
 import com.androidassistant.ui.screens.SplashScreen
+import com.androidassistant.ui.screens.VoiceScreen
 import com.androidassistant.ui.theme.AndroidAssistantTheme
+import com.androidassistant.voice.VoiceViewModel
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -23,25 +26,28 @@ class MainActivity : ComponentActivity() {
             AndroidAssistantTheme {
                 val completed by preferences.completed.collectAsStateWithLifecycle(initialValue = null)
                 val scope = rememberCoroutineScope()
-                var showSettings by rememberSaveable { mutableStateOf(false) }
-                BackHandler(enabled = showSettings) { showSettings = false }
+                var screen by rememberSaveable { mutableStateOf("home") }
+                BackHandler(enabled = screen != "home" && completed == true) { screen = "home" }
                 when (completed) {
                     null -> SplashScreen()
                     false -> OnboardingScreen(onGetStarted = {
                         scope.launch { preferences.setCompleted(true) }
                     })
-                    true -> if (showSettings) {
-                        SettingsScreen(
-                            onBack = { showSettings = false },
+                    true -> when (screen) {
+                        "settings" -> SettingsScreen(
+                            onBack = { screen = "home" },
                             onShowOnboarding = {
                                 scope.launch {
                                     preferences.setCompleted(false)
-                                    showSettings = false
+                                    screen = "home"
                                 }
                             },
                         )
-                    } else {
-                        HomeScreen(onSettings = { showSettings = true })
+                        "voice" -> {
+                            val voiceViewModel: VoiceViewModel = viewModel()
+                            VoiceScreen(viewModel = voiceViewModel, onBack = { screen = "home" })
+                        }
+                        else -> HomeScreen(onSettings = { screen = "settings" }, onVoice = { screen = "voice" })
                     }
                 }
             }

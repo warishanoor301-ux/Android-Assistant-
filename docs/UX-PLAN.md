@@ -1,6 +1,6 @@
 # Screen-by-screen UX plan
 
-The [design board](design-board.svg) is a concept for the complete product, not evidence that the depicted screens or data work. Actual Phase 1 includes only the app launch/loading state, introduction, home and limited settings.
+The [design board](design-board.svg) is a concept for the complete product, not evidence that the depicted screens or data work. The current build implements the app launch/loading state, introduction, home, limited settings, and a manual voice screen; all require device verification.
 
 ## Design system
 
@@ -10,8 +10,8 @@ Background `#0B1013`, surface `#151E23`, accent `#5ED7D1`, primary text `#E8F0F0
 
 1. **Splash / loading:** name and tagline while stored onboarding state loads; never an artificial wait. Phase 1 has a lightweight in-app loading state, not a custom Android SplashScreen API implementation.
 2. **Onboarding:** concise purpose and privacy expectations; a single Get started action. No batch permission request. Implemented in Phase 1.
-3. **Home:** greeting, settings, voice state and recent activity once implemented. In Phase 1 the mic is decorative and explicitly unavailable; no fabricated activity or dead buttons.
-4. **Listening:** visible microphone state, recognized transcript, cancel and useful errors; no misleading listening indicator. Planned for Phase 2.
+3. **Home:** greeting, settings, voice state and recent activity once implemented. The mic graphic is decorative; a separate Open voice button opens the manual voice screen. No fabricated recent activity is shown.
+4. **Listening:** visible microphone state, recognized transcript, cancel and useful errors; no misleading listening indicator. Phase 2 implements manual single-shot recognition, transcript, cancellation, errors and optional transcript readback; awaiting device verification.
 5. **Floating assistant:** compact dismissible overlay with mic state, transcript/response preview, expand and stop; only with special access and explicit user action. Planned for Phase 7.
 6. **Conversation:** clear user/assistant turns, text entry, speak/stop, failure and privacy disclosures; no fabricated results. Planned for Phase 5.
 7. **Search:** query, genuine source titles/snippets/URLs and open-source action; clearly label generated summaries. Planned for Phase 6.
@@ -20,7 +20,7 @@ Background `#0B1013`, surface `#151E23`, accent `#5ED7D1`, primary text `#E8F0F0
 10. **History:** search, category filters, details, individual delete and clear confirmation; timestamps and status; retention and opt-out controls. Planned for Phase 10.
 11. **Permission Center:** plain-language purpose, live status, contextual enable/settings and revocation instructions; never auto-request everything. Planned for Phase 9.
 12. **Reminders:** list, add/edit, enable/disable and delete, with accurate scheduling/notification status. Planned for Phase 12 integration.
-13. **Settings:** concise links to implemented preferences; Phase 1 supports back and replaying introduction only.
+13. **Settings:** concise links to implemented preferences; Current settings supports back and replaying introduction only.
 14. **Privacy controls:** local history toggle, retention/deletion, online consent, wake listening and stop; planned as their respective features arrive.
 
 Navigation will be chosen as screens become functional. Avoid enabling navigation to placeholder screens. Treat the attached reference as general guidance, not a literal blueprint: do not use the cartoon mascot, crowded navigation, fake permission statuses, or unimplemented controls.

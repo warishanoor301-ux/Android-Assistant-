@@ -16,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -53,7 +52,7 @@ fun OnboardingScreen(onGetStarted: () -> Unit) {
         Spacer(Modifier.height(12.dp))
         Text("A practical assistant for your Android phone, designed with privacy in mind.", color = Muted, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.height(36.dp))
-        InfoBlock("Built in phases", "Voice, phone controls and other features will arrive as they are developed and tested.")
+        InfoBlock("Built in phases", "Manual voice is available to try. Phone controls and other features will arrive in later phases.")
         Spacer(Modifier.height(32.dp))
         Button(onClick = onGetStarted, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) {
             Text("Get started")
@@ -63,7 +62,7 @@ fun OnboardingScreen(onGetStarted: () -> Unit) {
 }
 
 @Composable
-fun HomeScreen(onSettings: () -> Unit) {
+fun HomeScreen(onSettings: () -> Unit, onVoice: () -> Unit) {
     Column(Modifier.fillMaxSize().background(Background).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp)) {
         Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             Column {
@@ -78,11 +77,13 @@ fun HomeScreen(onSettings: () -> Unit) {
         Spacer(Modifier.height(24.dp))
         Text("Ready when you are", modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(8.dp))
-        Text("Voice activation is not available yet", modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = Muted, style = MaterialTheme.typography.bodyMedium)
+        Text("Start a manual voice session", modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = Muted, style = MaterialTheme.typography.bodyMedium)
+        Spacer(Modifier.height(20.dp))
+        Button(onClick = onVoice, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) { Text("Open voice") }
         Spacer(Modifier.height(64.dp))
         Text("GETTING STARTED", color = Muted, fontSize = 11.sp, letterSpacing = 1.2.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(12.dp))
-        InfoBlock("A foundation for your assistant", "This first phase establishes the design and navigation. Voice and device actions will be added in later phases.")
+        InfoBlock("Manual voice", "Try speech recognition and read your transcript aloud. Commands and AI responses are not available yet.")
         Spacer(Modifier.height(24.dp))
     }
 }
@@ -98,13 +99,13 @@ fun SettingsScreen(onBack: () -> Unit, onShowOnboarding: () -> Unit) {
         Spacer(Modifier.height(32.dp))
         Text("ABOUT", color = Muted, fontSize = 11.sp, letterSpacing = 1.2.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(12.dp))
-        InfoBlock("Android Assistant", "Phase 1 · Version 0.1.0\nYour Voice. Your Control.")
+        InfoBlock("Android Assistant", "Phase 2 · Version 0.2.0\nYour Voice. Your Control.")
         Spacer(Modifier.height(24.dp))
         OutlinedButton(onClick = onShowOnboarding, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp), border = BorderStroke(1.dp, Outline)) {
             Text("Show introduction", color = Accent)
         }
         Spacer(Modifier.height(16.dp))
-        Text("No microphone, network, or special access is requested in this phase.", color = Muted, style = MaterialTheme.typography.bodySmall)
+        Text("Microphone access is requested only when you choose to use voice. You can revoke it in Android app settings.", color = Muted, style = MaterialTheme.typography.bodySmall)
     }
 }
 

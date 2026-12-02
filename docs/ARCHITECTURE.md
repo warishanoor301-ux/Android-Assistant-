@@ -2,7 +2,7 @@
 
 ## Existing project assessment
 
-The starting repository contained only a README, with no Android sources or established architecture. Phase 1 creates a single native Android app module in Kotlin, using Compose and Material 3. Minimum API 26 is a starting compatibility choice; compile/target SDK 35, AGP 8.7.3, Gradle 8.9, Kotlin 2.0.21 and JDK 17 are the selected build baseline. The target SDK will need review as Android and store requirements change.
+The starting repository contained only a README, with no Android sources or established architecture. Phases 1 and 2 create a single native Android app module in Kotlin, using Compose and Material 3, and add manual speech recognition and transcript readback. Minimum API 26 is a starting compatibility choice; compile/target SDK 35, AGP 8.7.3, Gradle 8.9, Kotlin 2.0.21 and JDK 17 are the selected build baseline. The target SDK will need review as Android and store requirements change.
 
 ## Intended architecture
 
@@ -20,7 +20,7 @@ Compose screens ──> ViewModels / UI state ──> AssistantCoordinator
                                                     DataStore preferences
 ```
 
-This is a target architecture, not a list of completed modules. Keep UI state in ViewModels and put Android platform integration behind interfaces; use a central coordinator and deterministic classifier/router. Repository interfaces encapsulate Room, DataStore, search, AI and reminders. The Phase 1 UI is intentionally small and uses a DataStore flow directly; introduce ViewModels when actual asynchronous assistant behavior is added, rather than inventing unused layers now.
+This is a target architecture, not a list of completed modules. Keep UI state in ViewModels and put Android platform integration behind interfaces; use a central coordinator and deterministic classifier/router. Repository interfaces encapsulate Room, DataStore, search, AI and reminders. The onboarding preference is observed directly from DataStore. Phase 2 uses a VoiceViewModel to coordinate Android speech recognition and text-to-speech state; later assistant features should add focused repositories and ViewModels as needed.
 
 1. Normalize input; classify local utilities, device actions, reminder, search, conversational AI, or ambiguous/unsupported. Prefer local rules and request clarification rather than guessing.
 2. The executor checks capabilities and permissions, confirms sensitive actions, and reports actual success or failure. Opening a dialer is not the same as placing a call; opening settings is not the same as changing a protected setting.
@@ -37,7 +37,7 @@ This is a target architecture, not a list of completed modules. Keep UI state in
 
 ## Permission and capability matrix
 
-No dangerous or special permissions are requested in Phase 1. Request later only at point of use, explain first, handle denial and allow other features to work.
+Phase 2 declares RECORD_AUDIO and requests it only after the user chooses voice and sees an explanation. It declares no internet permission or special access. Request future permissions only at point of use, explain first, handle denial and allow other features to work.
 
 | Capability | Access / status | When and why; user control / fallback |
 |---|---|---|
@@ -63,7 +63,7 @@ Each phase requires Android Studio build and relevant real-device tests before a
 | Phase | Objective and representative files/dependencies | Test / permission gate |
 |---|---|---|
 | 1 | Project setup, design system, onboarding, home, settings; `MainActivity`, `ui/`, `data/preferences`; Compose Material 3 + DataStore | Build on API 26 and current Android; onboarding persistence, back, sizes; no runtime permissions. |
-| 2 | Push-to-talk, recognition, TTS; `voice/`, ViewModel; Android speech APIs | Explain/request microphone at activation; test denial, language/service availability, lifecycle, TTS and offline limitations. |
+| 2 | Manual single-shot recognition and TTS readback; `voice/`, VoiceViewModel; Android speech APIs | Implemented, not yet built or device-tested. Explain/request microphone at activation; test denial, language/service availability, lifecycle, TTS and offline limitations. |
 | 3 | Deterministic classification and time/date/battery; `commands/`, coordinator | Unit-test intent routing and ambiguity; confirm local tasks without network. |
 | 4 | App launching, dialer, supported device utilities; `device/` | API/OEM test hardware failure, package visibility, settings fallbacks, and confirmation; ask permissions only if needed. |
 | 5 | Consented online AI and context; `ai/`, Retrofit/OkHttp; backend secret management | Test no consent/no network, errors, redaction, response and TTS. Add internet permission; no production key in APK. |
