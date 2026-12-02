@@ -69,7 +69,7 @@ class VoiceViewModel(application: Application) : AndroidViewModel(application) {
         mainHandler.post {
             if (!cleared && id != null && id == utteranceId) {
                 utteranceId = null
-                state.update { it.copy(speaking = false, message = if (error) "Could not read the transcript aloud." else it.message) }
+                state.update { it.copy(speaking = false, message = if (error) "Could not speak the text." else it.message) }
             }
         }
     }
@@ -154,15 +154,21 @@ class VoiceViewModel(application: Application) : AndroidViewModel(application) {
 
     fun speakTranscript() {
         val current = state.value
-        if (!current.ttsReady || !current.isFinal || current.transcript.isBlank() || current.phase != RecognitionPhase.IDLE) return
+        if (!current.isFinal) return
+        speakText(current.transcript)
+    }
+
+    fun speakText(text: String) {
+        val current = state.value
+        if (!current.ttsReady || text.isBlank() || current.phase != RecognitionPhase.IDLE) return
         stopSpeaking()
         val id = UUID.randomUUID().toString()
         utteranceId = id
         state.update { it.copy(speaking = true) }
-        val result = tts?.speak(current.transcript, TextToSpeech.QUEUE_FLUSH, null, id)
+        val result = tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, id)
         if (result != TextToSpeech.SUCCESS) {
             utteranceId = null
-            state.update { it.copy(speaking = false, message = "Could not read the transcript aloud.") }
+            state.update { it.copy(speaking = false, message = "Could not speak the text.") }
         }
     }
 

@@ -52,7 +52,7 @@ fun OnboardingScreen(onGetStarted: () -> Unit) {
         Spacer(Modifier.height(12.dp))
         Text("A practical assistant for your Android phone, designed with privacy in mind.", color = Muted, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.height(36.dp))
-        InfoBlock("Built in phases", "Manual voice is available to try. Phone controls and other features will arrive in later phases.")
+        InfoBlock("Built in phases", "Try manual voice and local utilities. Phone controls and other features will arrive in later phases.")
         Spacer(Modifier.height(32.dp))
         Button(onClick = onGetStarted, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) {
             Text("Get started")
@@ -83,7 +83,7 @@ fun HomeScreen(onSettings: () -> Unit, onVoice: () -> Unit) {
         Spacer(Modifier.height(64.dp))
         Text("GETTING STARTED", color = Muted, fontSize = 11.sp, letterSpacing = 1.2.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(12.dp))
-        InfoBlock("Manual voice", "Try speech recognition and read your transcript aloud. Commands and AI responses are not available yet.")
+        InfoBlock("Local utilities", "Ask for the time, date, or battery level. AI and device controls will arrive in later phases.")
         Spacer(Modifier.height(24.dp))
     }
 }
@@ -99,7 +99,7 @@ fun SettingsScreen(onBack: () -> Unit, onShowOnboarding: () -> Unit) {
         Spacer(Modifier.height(32.dp))
         Text("ABOUT", color = Muted, fontSize = 11.sp, letterSpacing = 1.2.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(12.dp))
-        InfoBlock("Android Assistant", "Phase 2 · Version 0.2.0\nYour Voice. Your Control.")
+        InfoBlock("Android Assistant", "Phase 3 · Version 0.3.0\nYour Voice. Your Control.")
         Spacer(Modifier.height(24.dp))
         OutlinedButton(onClick = onShowOnboarding, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp), border = BorderStroke(1.dp, Outline)) {
             Text("Show introduction", color = Accent)

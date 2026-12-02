@@ -27,6 +27,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.androidassistant.commands.CommandViewModel
+import com.androidassistant.commands.ResultKind
 import com.androidassistant.ui.theme.Accent
 import com.androidassistant.ui.theme.Background
 import com.androidassistant.ui.theme.Muted
@@ -40,6 +42,8 @@ fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val commandViewModel: CommandViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val command by commandViewModel.uiState.collectAsStateWithLifecycle()
     var showExplanation by remember { mutableStateOf(false) }
     var showSettingsLink by remember { mutableStateOf(false) }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -136,8 +140,53 @@ fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit) {
         if (!state.ttsReady) {
             Text("Speech output may be initializing or unavailable for your device language.", color = Muted, style = MaterialTheme.typography.bodySmall)
         }
-        Spacer(Modifier.height(24.dp))
-        Text("This phase transcribes and reads back your words. It does not answer questions or run commands yet.", color = Muted, style = MaterialTheme.typography.bodySmall)
+        Spacer(Modifier.height(28.dp))
+        Text("LOCAL COMMANDS", color = Muted, style = MaterialTheme.typography.labelMedium)
+        Spacer(Modifier.height(8.dp))
+        Text("Try “what time is it”, “what is the date”, or “battery level”. Typed commands work without internet; recognition may need it.", color = Muted, style = MaterialTheme.typography.bodyMedium)
+        Spacer(Modifier.height(16.dp))
+        if (state.isFinal && !active) {
+            OutlinedButton(onClick = { commandViewModel.setInput(state.transcript) }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
+                Text("Use transcript as command")
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+        OutlinedTextField(
+            value = command.input,
+            onValueChange = commandViewModel::setInput,
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text("Type a command") },
+            singleLine = true,
+        )
+        Spacer(Modifier.height(12.dp))
+        Button(onClick = commandViewModel::execute, enabled = !active && command.input.isNotBlank(), modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) {
+            Text("Run locally")
+        }
+        command.result?.let { result ->
+            Spacer(Modifier.height(20.dp))
+            val label = when (result.kind) {
+                ResultKind.LOCAL_RESULT -> "LOCAL RESULT"
+                ResultKind.CLARIFICATION -> "CLARIFICATION"
+                ResultKind.UNSUPPORTED -> "NOT SUPPORTED"
+                ResultKind.UNAVAILABLE -> "UNAVAILABLE"
+            }
+            Text(label, color = Accent, style = MaterialTheme.typography.labelMedium)
+            Spacer(Modifier.height(8.dp))
+            Surface(color = Surface, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+                Text(result.response, modifier = Modifier.padding(20.dp), style = MaterialTheme.typography.bodyLarge)
+            }
+            Spacer(Modifier.height(8.dp))
+            if (state.speaking) {
+                OutlinedButton(onClick = viewModel::stopSpeaking, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) { Text("Stop speaking") }
+            } else {
+                OutlinedButton(onClick = { viewModel.speakText(result.response) }, enabled = state.ttsReady && !active, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) { Text("Read response aloud") }
+            }
+        }
+        if (command.input.isNotEmpty() || command.result != null) {
+            TextButton(onClick = { viewModel.stopSpeaking(); commandViewModel.clear() }, modifier = Modifier.fillMaxWidth()) { Text("Clear command and response") }
+        }
+        Spacer(Modifier.height(16.dp))
+        Text("Only these local utilities are supported. AI, search and phone controls are not available yet.", color = Muted, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(24.dp))
     }
 }

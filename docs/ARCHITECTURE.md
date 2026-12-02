@@ -2,7 +2,7 @@
 
 ## Existing project assessment
 
-The starting repository contained only a README, with no Android sources or established architecture. Phases 1 and 2 create a single native Android app module in Kotlin, using Compose and Material 3, and add manual speech recognition and transcript readback. Minimum API 26 is a starting compatibility choice; compile/target SDK 35, AGP 8.7.3, Gradle 8.9, Kotlin 2.0.21 and JDK 17 are the selected build baseline. The target SDK will need review as Android and store requirements change.
+The starting repository contained only a README, with no Android sources or established architecture. Phases 1–3 create a single native Android app module in Kotlin, using Compose and Material 3, manual speech recognition and readback, and a limited local command engine. Minimum API 26 is a starting compatibility choice; compile/target SDK 35, AGP 8.7.3, Gradle 8.9, Kotlin 2.0.21 and JDK 17 are the selected build baseline. The target SDK will need review as Android and store requirements change.
 
 ## Intended architecture
 
@@ -20,7 +20,7 @@ Compose screens ──> ViewModels / UI state ──> AssistantCoordinator
                                                     DataStore preferences
 ```
 
-This is a target architecture, not a list of completed modules. Keep UI state in ViewModels and put Android platform integration behind interfaces; use a central coordinator and deterministic classifier/router. Repository interfaces encapsulate Room, DataStore, search, AI and reminders. The onboarding preference is observed directly from DataStore. Phase 2 uses a VoiceViewModel to coordinate Android speech recognition and text-to-speech state; later assistant features should add focused repositories and ViewModels as needed.
+This is a target architecture, not a list of completed modules. Keep UI state in ViewModels and put Android platform integration behind interfaces; use a central coordinator and deterministic classifier/router. Repository interfaces encapsulate Room, DataStore, search, AI and reminders. The onboarding preference is observed directly from DataStore. VoiceViewModel coordinates Android speech recognition and text-to-speech; CommandViewModel uses a separate pure CommandRouter and CommandExecutor with an AndroidDeviceInfo adapter. Later features should add focused repositories and ViewModels as needed.
 
 1. Normalize input; classify local utilities, device actions, reminder, search, conversational AI, or ambiguous/unsupported. Prefer local rules and request clarification rather than guessing.
 2. The executor checks capabilities and permissions, confirms sensitive actions, and reports actual success or failure. Opening a dialer is not the same as placing a call; opening settings is not the same as changing a protected setting.
@@ -64,7 +64,7 @@ Each phase requires Android Studio build and relevant real-device tests before a
 |---|---|---|
 | 1 | Project setup, design system, onboarding, home, settings; `MainActivity`, `ui/`, `data/preferences`; Compose Material 3 + DataStore | Build on API 26 and current Android; onboarding persistence, back, sizes; no runtime permissions. |
 | 2 | Manual single-shot recognition and TTS readback; `voice/`, VoiceViewModel; Android speech APIs | Implemented, not yet built or device-tested. Explain/request microphone at activation; test denial, language/service availability, lifecycle, TTS and offline limitations. |
-| 3 | Deterministic classification and time/date/battery; `commands/`, coordinator | Unit-test intent routing and ambiguity; confirm local tasks without network. |
+| 3 | Deterministic local classification and time/date/battery; `commands/`, CommandViewModel, JUnit 4 | Implemented, not yet built or tested. Unit-test routing, ambiguity and unavailable results; confirm local tasks without network. Only explicit supported English phrases are accepted, with no AI/search/device actions. |
 | 4 | App launching, dialer, supported device utilities; `device/` | API/OEM test hardware failure, package visibility, settings fallbacks, and confirmation; ask permissions only if needed. |
 | 5 | Consented online AI and context; `ai/`, Retrofit/OkHttp; backend secret management | Test no consent/no network, errors, redaction, response and TTS. Add internet permission; no production key in APK. |
 | 6 | Real search + sourced summaries; `search/`, approved provider/backend | Verify real links, attribution, error handling and consent; never fabricate results. |

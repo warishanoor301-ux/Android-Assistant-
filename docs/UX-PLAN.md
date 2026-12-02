@@ -1,6 +1,6 @@
 # Screen-by-screen UX plan
 
-The [design board](design-board.svg) is a concept for the complete product, not evidence that the depicted screens or data work. The current build implements the app launch/loading state, introduction, home, limited settings, and a manual voice screen; all require device verification.
+The [design board](design-board.svg) is a concept for the complete product, not evidence that the depicted screens or data work. The current build implements the app launch/loading state, introduction, home, limited settings, and a manual voice screen with typed and spoken local utilities; all require device verification.
 
 ## Design system
 
@@ -11,7 +11,7 @@ Background `#0B1013`, surface `#151E23`, accent `#5ED7D1`, primary text `#E8F0F0
 1. **Splash / loading:** name and tagline while stored onboarding state loads; never an artificial wait. Phase 1 has a lightweight in-app loading state, not a custom Android SplashScreen API implementation.
 2. **Onboarding:** concise purpose and privacy expectations; a single Get started action. No batch permission request. Implemented in Phase 1.
 3. **Home:** greeting, settings, voice state and recent activity once implemented. The mic graphic is decorative; a separate Open voice button opens the manual voice screen. No fabricated recent activity is shown.
-4. **Listening:** visible microphone state, recognized transcript, cancel and useful errors; no misleading listening indicator. Phase 2 implements manual single-shot recognition, transcript, cancellation, errors and optional transcript readback; awaiting device verification.
+4. **Listening:** visible microphone state, recognized transcript, cancel and useful errors; no misleading listening indicator. Phase 2 implements manual single-shot recognition, transcript, cancellation, errors and optional transcript readback. Phase 3 adds explicit local command execution and optional response speech; awaiting device verification.
 5. **Floating assistant:** compact dismissible overlay with mic state, transcript/response preview, expand and stop; only with special access and explicit user action. Planned for Phase 7.
 6. **Conversation:** clear user/assistant turns, text entry, speak/stop, failure and privacy disclosures; no fabricated results. Planned for Phase 5.
 7. **Search:** query, genuine source titles/snippets/URLs and open-source action; clearly label generated summaries. Planned for Phase 6.
