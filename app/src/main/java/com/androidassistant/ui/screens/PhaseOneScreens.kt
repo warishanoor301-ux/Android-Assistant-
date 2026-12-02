@@ -52,7 +52,7 @@ fun OnboardingScreen(onGetStarted: () -> Unit) {
         Spacer(Modifier.height(12.dp))
         Text("A practical assistant for your Android phone, designed with privacy in mind.", color = Muted, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.height(36.dp))
-        InfoBlock("Built in phases", "Try manual voice and local utilities. Phone controls and other features will arrive in later phases.")
+        InfoBlock("Built in phases", "Try manual voice, local utilities and supported device actions. Gemini is optional and needs your own key.")
         Spacer(Modifier.height(32.dp))
         Button(onClick = onGetStarted, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) {
             Text("Get started")
@@ -62,7 +62,7 @@ fun OnboardingScreen(onGetStarted: () -> Unit) {
 }
 
 @Composable
-fun HomeScreen(onSettings: () -> Unit, onVoice: () -> Unit) {
+fun HomeScreen(onSettings: () -> Unit, onVoice: () -> Unit, onDevice: () -> Unit, onGemini: () -> Unit) {
     Column(Modifier.fillMaxSize().background(Background).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp)) {
         Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             Column {
@@ -80,10 +80,14 @@ fun HomeScreen(onSettings: () -> Unit, onVoice: () -> Unit) {
         Text("Start a manual voice session", modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = Muted, style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(20.dp))
         Button(onClick = onVoice, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) { Text("Open voice") }
+        Spacer(Modifier.height(12.dp))
+        OutlinedButton(onClick = onDevice, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) { Text("Phone & apps") }
+        Spacer(Modifier.height(12.dp))
+        OutlinedButton(onClick = onGemini, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp)) { Text("Gemini conversation") }
         Spacer(Modifier.height(64.dp))
         Text("GETTING STARTED", color = Muted, fontSize = 11.sp, letterSpacing = 1.2.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(12.dp))
-        InfoBlock("Local utilities", "Ask for the time, date, or battery level. AI and device controls will arrive in later phases.")
+        InfoBlock("Your assistant", "Use local utilities, open supported phone screens, or choose an optional Gemini conversation.")
         Spacer(Modifier.height(24.dp))
     }
 }
@@ -99,13 +103,13 @@ fun SettingsScreen(onBack: () -> Unit, onShowOnboarding: () -> Unit) {
         Spacer(Modifier.height(32.dp))
         Text("ABOUT", color = Muted, fontSize = 11.sp, letterSpacing = 1.2.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(12.dp))
-        InfoBlock("Android Assistant", "Phase 3 · Version 0.3.0\nYour Voice. Your Control.")
+        InfoBlock("Android Assistant", "Phase 4–5 preview · Version 0.4.0\nYour Voice. Your Control.")
         Spacer(Modifier.height(24.dp))
         OutlinedButton(onClick = onShowOnboarding, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(16.dp), border = BorderStroke(1.dp, Outline)) {
             Text("Show introduction", color = Accent)
         }
         Spacer(Modifier.height(16.dp))
-        Text("Microphone access is requested only when you choose to use voice. You can revoke it in Android app settings.", color = Muted, style = MaterialTheme.typography.bodySmall)
+        Text("Microphone access is requested only for voice. Internet is used when you choose to send a Gemini request.", color = Muted, style = MaterialTheme.typography.bodySmall)
     }
 }
 

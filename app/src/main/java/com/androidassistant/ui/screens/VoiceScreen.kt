@@ -38,7 +38,7 @@ import com.androidassistant.voice.RecognitionPhase
 import com.androidassistant.voice.VoiceViewModel
 
 @Composable
-fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit) {
+fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit, onAskGemini: (String) -> Unit) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -143,11 +143,15 @@ fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit) {
         Spacer(Modifier.height(28.dp))
         Text("LOCAL COMMANDS", color = Muted, style = MaterialTheme.typography.labelMedium)
         Spacer(Modifier.height(8.dp))
-        Text("Try “what time is it”, “what is the date”, or “battery level”. Typed commands work without internet; recognition may need it.", color = Muted, style = MaterialTheme.typography.bodyMedium)
+        Text("Try “what time is it”, “battery level”, “open Wi-Fi settings”, “open dialer”, “open app YouTube”, or “media volume up”. Typed commands work offline; recognition may need internet.", color = Muted, style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(16.dp))
         if (state.isFinal && !active) {
             OutlinedButton(onClick = { commandViewModel.setInput(state.transcript) }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
                 Text("Use transcript as command")
+            }
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(onClick = { onAskGemini(state.transcript) }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
+                Text("Ask Gemini about transcript")
             }
             Spacer(Modifier.height(8.dp))
         }
@@ -166,6 +170,7 @@ fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit) {
             Spacer(Modifier.height(20.dp))
             val label = when (result.kind) {
                 ResultKind.LOCAL_RESULT -> "LOCAL RESULT"
+                ResultKind.DEVICE_ACTION -> "DEVICE ACTION"
                 ResultKind.CLARIFICATION -> "CLARIFICATION"
                 ResultKind.UNSUPPORTED -> "NOT SUPPORTED"
                 ResultKind.UNAVAILABLE -> "UNAVAILABLE"
@@ -186,7 +191,7 @@ fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit) {
             TextButton(onClick = { viewModel.stopSpeaking(); commandViewModel.clear() }, modifier = Modifier.fillMaxWidth()) { Text("Clear command and response") }
         }
         Spacer(Modifier.height(16.dp))
-        Text("Only these local utilities are supported. AI, search and phone controls are not available yet.", color = Muted, style = MaterialTheme.typography.bodySmall)
+        Text("Only listed local actions are supported. Wi-Fi and Bluetooth changes are made in system settings.", color = Muted, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(24.dp))
     }
 }

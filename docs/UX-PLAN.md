@@ -1,6 +1,6 @@
 # Screen-by-screen UX plan
 
-The [design board](design-board.svg) is a concept for the complete product, not evidence that the depicted screens or data work. The current build implements the app launch/loading state, introduction, home, limited settings, and a manual voice screen with typed and spoken local utilities; all require device verification.
+The [design board](design-board.svg) is a concept for the complete product, not evidence that the depicted screens or data work. The current build adds manual voice and local utilities, a phone/apps screen, and an optional Gemini conversation to the Phase 1 foundation. All require device verification.
 
 ## Design system
 
@@ -13,10 +13,10 @@ Background `#0B1013`, surface `#151E23`, accent `#5ED7D1`, primary text `#E8F0F0
 3. **Home:** greeting, settings, voice state and recent activity once implemented. The mic graphic is decorative; a separate Open voice button opens the manual voice screen. No fabricated recent activity is shown.
 4. **Listening:** visible microphone state, recognized transcript, cancel and useful errors; no misleading listening indicator. Phase 2 implements manual single-shot recognition, transcript, cancellation, errors and optional transcript readback. Phase 3 adds explicit local command execution and optional response speech; awaiting device verification.
 5. **Floating assistant:** compact dismissible overlay with mic state, transcript/response preview, expand and stop; only with special access and explicit user action. Planned for Phase 7.
-6. **Conversation:** clear user/assistant turns, text entry, speak/stop, failure and privacy disclosures; no fabricated results. Planned for Phase 5.
+6. **Conversation:** clear user/assistant turns, text entry, speak/stop, failure and privacy disclosures; no fabricated results. A first Gemini conversation screen is implemented but unverified; it requires explicit send consent and a temporary user key.
 7. **Search:** query, genuine source titles/snippets/URLs and open-source action; clearly label generated summaries. Planned for Phase 6.
-8. **Apps:** searchable visible installed apps and launch action, with Android package visibility explanation. Planned for Phase 4.
-9. **Phone utilities:** supported functions and honest system-settings fallbacks, hardware/error feedback. Planned for Phase 4.
+8. **Apps:** searchable visible installed apps and launch action, with Android package visibility explanation. A first launcher-visible apps and settings/dialer/media volume implementation is present but unverified.
+9. **Phone utilities:** supported functions and honest system-settings fallbacks, hardware/error feedback. A first launcher-visible apps and settings/dialer/media volume implementation is present but unverified.
 10. **History:** search, category filters, details, individual delete and clear confirmation; timestamps and status; retention and opt-out controls. Planned for Phase 10.
 11. **Permission Center:** plain-language purpose, live status, contextual enable/settings and revocation instructions; never auto-request everything. Planned for Phase 9.
 12. **Reminders:** list, add/edit, enable/disable and delete, with accurate scheduling/notification status. Planned for Phase 12 integration.

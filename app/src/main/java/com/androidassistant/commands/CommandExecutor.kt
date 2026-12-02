@@ -7,7 +7,7 @@ interface LocalDeviceInfo {
     fun batteryPercent(): Int?
 }
 
-enum class ResultKind { LOCAL_RESULT, CLARIFICATION, UNSUPPORTED, UNAVAILABLE }
+enum class ResultKind { LOCAL_RESULT, DEVICE_ACTION, CLARIFICATION, UNSUPPORTED, UNAVAILABLE }
 
 data class CommandResult(val kind: ResultKind, val response: String)
 

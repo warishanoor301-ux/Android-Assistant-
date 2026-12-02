@@ -2,34 +2,30 @@
 
 **Your Voice. Your Control.**
 
-A native Kotlin / Jetpack Compose Android assistant project. **Phases 1–3 are implemented but still need Android Studio and device verification.** The app has an introduction, dashboard, manual speech-to-text, text-to-speech readback, and a small deterministic local command engine for time, date, and battery level. It does not yet offer AI answers, search, wake words, background listening, or phone control.
+A native Kotlin / Jetpack Compose Android assistant. This is a **development preview of Phases 1–5**, not a finished assistant. It has manual voice, time/date/battery utilities, selected Android actions and an optional Gemini conversation. **No Android build or device test has been performed yet** in the development environment.
 
-## Open and run in Android Studio
+## Open in Android Studio
 
-1. Download the current branch as a ZIP and extract it, or clone it. Open the extracted **root folder** (the one containing `settings.gradle.kts`) in Android Studio.
-2. Use a recent stable Android Studio compatible with Android Gradle Plugin 8.7.3; select **JDK 17** under Settings → Build, Execution, Deployment → Build Tools → Gradle. Let Android Studio install Android SDK Platform 35 and the requested build tools. Internet access is needed for Gradle and dependencies.
-3. Wait for Gradle sync. Select the `app` run configuration and an emulator or phone running **Android 8.0 / API 26 or later**. Press Run. A real phone with a working microphone, speech recognition service, and speech output engine is recommended for voice testing.
-4. To build an installable debug APK, select **Build → Build Bundle(s) / APK(s) → Build APK(s)**, or run `./gradlew assembleDebug` (Windows: `gradlew.bat assembleDebug`). The output is `app/build/outputs/apk/debug/app-debug.apk`. A debug APK is for testing, not a production release. Run the local command unit tests with `./gradlew testDebugUnitTest` (Windows: `gradlew.bat testDebugUnitTest`).
+1. Download the current branch ZIP and extract it, or clone the repository. Open the extracted **root folder** containing `settings.gradle.kts` in Android Studio.
+2. Use a recent stable Android Studio compatible with Android Gradle Plugin 8.7.3. Choose **JDK 17** under Settings → Build, Execution, Deployment → Build Tools → Gradle, and install Android SDK Platform 35 and requested build tools. Sync requires internet.
+3. Select the `app` run configuration and an emulator or phone running **Android 8.0 / API 26 or later**. Press Run. A real phone is recommended to test speech, apps and volume.
+4. Build a debug APK with **Build → Build Bundle(s) / APK(s) → Build APK(s)** or `./gradlew assembleDebug` (Windows: `gradlew.bat assembleDebug`). Output: `app/build/outputs/apk/debug/app-debug.apk`. Run unit tests with `./gradlew testDebugUnitTest` (Windows: `gradlew.bat testDebugUnitTest`).
 
-Do not commit `local.properties`, signing keys, or API secrets. Android Studio manages the local SDK path in `local.properties`.
+Do not commit `local.properties`, signing keys or API secrets. Keep debug builds and keys private.
 
-## Try the local assistant
+## What you can try
 
-1. After the introduction, tap **Open voice**. Under **Local commands**, type `what time is it`, `what is the date`, or `battery level`, and tap **Run locally**. These typed commands do not need internet or microphone permission. You can read the result aloud if the device has a working TextToSpeech engine.
-2. To use voice, tap **Start listening**. Read the explanation before continuing to Android's microphone prompt. If you grant access, tap **Start listening** again to begin; granting permission never starts recording automatically. Speak a supported command, wait for a final transcript, tap **Use transcript as command**, review it, and tap **Run locally**. No command runs just because speech was recognized.
-3. Tap **Cancel listening** to stop an active session, **Clear transcript** to remove the transcript, or **Clear command and response** to clear the command area. Leaving the screen or backgrounding the app stops listening and speech output. You can revoke microphone access in Android's app settings.
+- **Voice:** tap Open voice → Start listening, read the explanation, then grant microphone permission. After granting, tap Start listening again. Review a transcript before using it. Android's speech service may send audio online; this app does not save audio.
+- **Local commands:** type or use a final transcript, then tap Run locally. Try `what time is it`, `what is the date`, `battery level`, `open settings`, `open Wi-Fi settings`, `open Bluetooth settings`, `open dialer`, `open app YouTube`, or `media volume up`. App names must match a visible launcher label exactly; these rules are deliberately limited. Typed commands work without internet.
+- **Phone & apps:** browse launcher-visible apps and open one, open system/Wi-Fi/Bluetooth settings or the dialer, and adjust media volume. Wi-Fi/Bluetooth changes happen in system settings. The dialer does not place a call; no messages are sent. Android/OEM restrictions, app visibility and fixed-volume devices can limit actions.
+- **Gemini:** on the Gemini screen, enter **your own** API key in the app (never in chat or source code), enter a question and tap Review & send. Each request asks for confirmation. The default model is `gemini-3.5-flash-lite`; access, quota and availability depend on your Google project and region. The app has no embedded free key and cannot guarantee free usage: check your account, free-tier limits, pricing and billing before use. Gemini responses can be wrong and are not automatically used to control the phone. You can also choose a final voice transcript as a prompt, then review and confirm it before sending.
 
-The local router understands a limited set of English phrases. It asks for clarification for an empty or multi-category request, and rejects other or qualified requests rather than guessing. It does not route anything to AI or the internet. The time follows the device's 12/24-hour setting; date follows its locale and time zone. An unavailable battery reading is reported as unavailable.
+Get a key and review the current terms using [Google AI Studio](https://aistudio.google.com/), [Gemini API quickstart](https://ai.google.dev/gemini-api/docs/quickstart), [pricing](https://ai.google.dev/gemini-api/docs/pricing), and [available regions](https://ai.google.dev/gemini-api/docs/available-regions). Key creation or billing setup is your decision. Do not paste credentials into GitHub or this chat.
 
-Speech recognition and TTS depend on the device's installed services, language and voice data. The recognition service may send audio over the internet, even though this app does not request `INTERNET` or save audio. Availability and offline capability vary. See [test report](docs/TESTING.md) for device checks.
+## Privacy and limitations
 
-**Verification status:** No Android build, unit tests, emulator, or device test has been run in this development environment: Java and the Android SDK are not installed. The project must be tested on your machine; implementation is not a claim that every device supports it.
+The Gemini key and conversation are kept in app memory only, not written to source code or persistent storage, and are cleared when you leave the Gemini screen or rotate it. **Clear key & conversation** also cancels an active request. An app-side key is not as secure as a backend: a compromised or debugged device can expose it. Use a restricted, non-production key and revoke it if exposed. The prompt and up to four previous exchanges are sent over HTTPS to Google after your confirmation; Google's free-tier data-use terms may permit use to improve its products. Do not send sensitive information. The app does not upload local app lists, audio or other device data to Gemini automatically. Speech recognition is a separate service with its own data practices.
 
-## Project documents
+Android does **not** allow a regular third-party app to control the entire device without restrictions. This preview does not implement wake words, overlays, flashlight, direct calls or messages, notification reading, accessibility automation, real web search, reminders or Room history. An AI answer cannot execute commands. Permission, device, OS and policy restrictions still apply.
 
-- [Architecture, risks, permission matrix, and roadmap](docs/ARCHITECTURE.md)
-- [Screen-by-screen UX plan](docs/UX-PLAN.md)
-- [Visual design board](docs/design-board.svg) — a proposed concept, not a screenshot of implemented features
-- [Implementation and test status](docs/TESTING.md)
-
-Phase 3 adds a local classifier, executor and Android device-information adapter, plus JUnit tests. DataStore stores only the onboarding flag; transcripts, commands and responses stay in memory and are not saved as history. Room, Retrofit/OkHttp, background services, and reminders are deferred; there are no API keys.
+See [architecture and permission matrix](docs/ARCHITECTURE.md), [UX plan](docs/UX-PLAN.md), [design board](docs/design-board.svg) and [combined testing checklist](docs/TESTING.md). Phases 1–5 require Android Studio and real-device verification before approval; no test results are claimed.
