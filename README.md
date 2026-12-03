@@ -1,54 +1,35 @@
 # Android Assistant
 
-**Your Voice. Your Control.**
+**Your Voice. Your Control.** Native Kotlin / Jetpack Compose Android app, currently a development preview. This branch contains source changes, **not a verified APK**.
 
-This is a native Kotlin / Jetpack Compose Android assistant under development. The current preview focuses on **local phone tasks**. It is not a complete phone controller and has **not yet been built or tested on an Android device** in the development environment.
+## What is included
 
-At your request, the separate Gemini screen, integration, key entry, and app internet permission have been removed. A future online AI may be integrated into Android Assistant itself, after the offline features are verified and its architecture and consent are agreed. No Gemini API or other AI provider is currently connected.
+- **Home:** tap **Talk to Assistant** to begin a user-initiated voice session on the same screen. The orb reflects listening state. When Android's recognizer returns a final transcript, supported local commands execute; alarm/timer requests first require confirmation. Calls open the dialer rather than calling automatically, and messages open the messaging app. We request about two seconds of silence, but recognizer services may ignore this hint; timing is not guaranteed.
+- **Chat:** type commands and use manual speech with a local response. There is no online AI in this version.
+- **History:** Room local database; saving is **off by default**, enable it on the History screen. Phone-number-like strings are redacted; other command text may still be sensitive. Search, delete one or clear all; switching off prevents future saves but does not delete existing entries.
+- **Settings:** on-device speech preference, permission information, phone/apps screen, and a user-started **floating shortcut**. The floating window opens the app when tapped, and can be closed or stopped from the notification or settings. It does **not** listen in the background or activate by voice. Android may restrict or hide overlays and background launches; it may be stopped by the OS.
+- **Profile:** Firebase email/password sign-in and signup code is present, but only works after you configure your own Firebase project (instructions below). Offline phone commands do not need an account.
 
-## Open in Android Studio
+**Not yet implemented:** real “Hey Assistant” / “OK Assistant” wake words, background microphone capture, voice-triggered floating popup, overlay speech/result UI, online AI, full phone control, screen-off wake guarantees, and automatic contact-name calling. No fake wake word or continuous restarting of SpeechRecognizer is used. A supported open-source on-device wake engine and **trained models for both actual phrases** must be added and tested before this can work. Android 12+ background start restrictions and Android 14+ microphone foreground-service rules, lock-screen restrictions, battery policies and vendor behavior mean screen-off wake cannot be guaranteed on every device. See [wake plan](docs/WAKE-AND-PROFILE.md).
 
-1. Download the current branch ZIP and extract it, or clone it. Open the extracted **root folder** containing `settings.gradle.kts` in Android Studio.
-2. Use a recent stable Android Studio compatible with Android Gradle Plugin 8.7.3. Choose **JDK 17** under Settings → Build, Execution, Deployment → Build Tools → Gradle, and install Android SDK Platform 35 and the requested build tools. Gradle sync needs internet access.
-3. Select the `app` run configuration and an emulator or phone running **Android 8.0 / API 26 or later**. Press Run. A real phone is recommended for testing speech, flashlight, calling and system apps.
-4. Build a debug APK with **Build → Build Bundle(s) / APK(s) → Build APK(s)** or `./gradlew assembleDebug` (Windows: `gradlew.bat assembleDebug`). Output: `app/build/outputs/apk/debug/app-debug.apk`. Run unit tests with `./gradlew testDebugUnitTest` (Windows: `gradlew.bat testDebugUnitTest`).
+Android only exposes some phone actions to ordinary apps. App discovery covers visible launcher activities, not every app/service on the device. System settings are used for protected connectivity changes. A normal app cannot silently control every other app or bypass permissions.
 
-## Current local tasks
+## Android Studio setup
 
-Open **Voice** to type a command or explicitly run a final voice transcript. Examples are deliberately limited English patterns, not general natural-language understanding:
+1. Download this branch ZIP and extract it. Open the extracted **root folder**, containing `settings.gradle.kts`, in Android Studio.
+2. Use **JDK 17 or 21** for Gradle (not JDK 25 with this wrapper). Install Android SDK Platform 35 and requested build tools. Allow Gradle sync to download dependencies.
+3. Select `app` and a device running Android 8.0 / API 26 or later; a real phone is recommended. Run the app.
+4. Build a debug APK via **Build → Build Bundle(s) / APK(s) → Build APK(s)** or `./gradlew assembleDebug` (`gradlew.bat assembleDebug` on Windows). Output: `app/build/outputs/apk/debug/app-debug.apk`. Run unit tests: `./gradlew testDebugUnitTest`.
+5. See [test checklist](docs/TESTING.md). **The development sandbox lacks Java and the Android SDK**, so Gradle sync, compilation, APK generation, unit tests and device tests were not performed for this update.
 
-| Task | Example | What happens |
-|---|---|---|
-| Time / date / battery | `what time is it`, `what is the date`, `battery level` | Reads local device information. |
-| Apps | `open YouTube` or `open app YouTube` | Opens a uniquely matching, visible launcher app. Otherwise choose from **Phone & apps**. |
-| Calls | `call 03001234567` | Opens the dialer with a validated number. **You place the call**; the app does not directly call. Contact names are not supported yet. |
-| Messages | `text 03001234567` | Opens a messaging app addressed to that number. **You write and send** the message. |
-| Alarm | `set alarm for 7:30 am` or `set alarm for 19:30` | Shows a confirmation then requests an alarm in the clock app. The clock app may set it immediately; verify there. Dates and repeating alarms are not supported. |
-| Timer | `set timer for 10 minutes` | Shows a confirmation then requests a timer in the clock app. The clock app may start it immediately; verify there. |
-| Flashlight | `turn on flashlight`, `turn off flashlight` | Requests torch mode where supported; availability can change if the camera is busy. |
-| Volume | `media volume up`, `media volume down` | Adjusts media volume if permitted and not fixed. |
-| Settings | `open settings`, `open Wi-Fi settings`, `open Bluetooth settings`, `open airplane mode settings`, `open display settings`, `open sound settings`, `open location settings` | Opens the relevant system screen; **you change protected settings**. |
+## Firebase profile setup (optional)
 
-You can also use the buttons and searchable launcher-app list under **Phone & apps**. Android's app-visibility restrictions mean this is not necessarily every installed app. Phone, messaging, clock and torch support vary by device; absent handlers and hardware should be reported rather than faked. The clock app may decide how to handle an alarm/timer request. Never rely on a requested alarm without checking it in that app.
+1. Create a Firebase project, add an Android app with package name **`com.androidassistant`**, and enable **Email/Password** under Authentication → Sign-in method.
+2. Download that project's `google-services.json` from Firebase Console; place it at `app/google-services.json` on your computer. The file is intentionally Git-ignored. Sync Gradle and reinstall/run the app.
+3. Open **Profile** to create an account or sign in. Test with internet access and an account you control. If no file is present, the app remains buildable and Profile reports that Firebase is not configured. The app does not ship an account or a fake login. Protect your project settings and apply Firebase security rules appropriate to any future data storage; authentication does not sync command history.
 
-## Voice, offline behavior and privacy
+## Permissions and privacy
 
-Typed local commands do not require internet. Voice uses Android SpeechRecognizer and may not be available offline on every device. **On-device recognition only** is selected by default; it needs Android 12+ and a compatible installed on-device recognition service/language. If unavailable, type instead or explicitly uncheck it to use the device's default speech service, which may send audio online. The app does not record in the background or save audio. Text-to-speech depends on an installed engine and language.
+Microphone is requested when starting voice, not on launch. On-device-only recognition is the default on Android 12+ with a compatible service; if unavailable, type instead or choose the device speech service in Settings, which may send audio online. The app requests overlay access only when you enable the shortcut. Android 13+ notification permission is optional; if denied, the foreground service notice can be shown in Android's task manager instead of the notification drawer. The foreground service is for a manual shortcut, not microphone listening. `INTERNET` is declared for optional Firebase authentication; `SET_ALARM` permits requests to the clock app. No direct-call, SMS, contacts or camera permission is requested.
 
-Microphone permission is requested only after you choose voice and read the explanation. `SET_ALARM` is a normal permission for asking an existing clock app to set an alarm or timer; this is not special exact-alarm access. No internet, contacts, direct-call, SMS, camera or overlay permission is declared. Command text and transcripts remain in memory and can be cleared; they are not saved as history.
-
-A normal third-party Android app cannot control every phone function or bypass user permissions. This preview does not yet implement contact-name calling, direct call/SMS sending, wake words, background listening, overlays, notification reading, accessibility automation, local reminders, history, web search, or online AI. More tasks can be added incrementally after testing.
-
-## Documents and testing
-
-- [Architecture, restrictions, permissions, and roadmap](docs/ARCHITECTURE.md)
-- [Screen-by-screen UX plan](docs/UX-PLAN.md) and [concept design board](docs/design-board.svg)
-- [Combined testing checklist and current status](docs/TESTING.md)
-
-The development sandbox has neither Java nor the Android SDK. **Gradle sync, compilation, unit tests, APK generation and device testing have not been run here.** Please run the checklist and share exact errors before the next phase.
-
-## UI refresh (0.6.0)
-
-The approved concept has been translated into a Compose UI refresh: glass-inspired Home cards, an aqua floating navigation bar, an original orb image cropped from the selected artwork, a Voice view with manual mic controls and local result cards, a four-step introduction, and a permissions/privacy information screen. Quick command chips open an editable command draft; they do not execute calls, alarms, or other actions automatically. Microphone permission, local command routing and clock confirmation are unchanged.
-
-The visual concepts are not a promise that every illustrated feature exists: overlay, wake word, saved history, contact-name calls, Urdu/Roman Urdu command recognition, shared-element transitions, playable audio and Lottie/Rive animations remain **unimplemented**. The orb has a simple state-driven scale transition, not a 3D animated engine. The app retains its name **Android Assistant**. No AI provider has been added. See `design/DESIGN-SPEC.md` for the original concept and `docs/TESTING.md` for the updated checklist.
+The previous Gemini screen and API are removed. History is not uploaded to Firebase. Data, commands and Android permissions must be tested on the actual phone.

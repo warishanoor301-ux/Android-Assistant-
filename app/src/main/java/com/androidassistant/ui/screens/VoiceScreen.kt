@@ -60,7 +60,7 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit, initialCommand: String = "", onCommandConsumed: () -> Unit = {}) {
+fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit, onDeviceOnly: Boolean, setDeviceOnly: (Boolean) -> Unit) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -72,17 +72,9 @@ fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit, initialCommand: S
     var showExplanation by remember { mutableStateOf(false) }
     var showSettingsLink by remember { mutableStateOf(false) }
     var confirmation by remember { mutableStateOf<String?>(null) }
-    var onDeviceOnly by remember { mutableStateOf(true) }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         showSettingsLink = !granted
         if (granted) viewModel.permissionGranted() else viewModel.permissionDenied()
-    }
-    LaunchedEffect(initialCommand) {
-        if (initialCommand.isNotEmpty()) {
-            commandViewModel.setInput(initialCommand)
-            bringIntoView.bringIntoView()
-            onCommandConsumed()
-        }
     }
     DisposableEffect(lifecycleOwner, viewModel) {
         val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) viewModel.stopForBackground() }
@@ -128,7 +120,7 @@ fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit, initialCommand: S
     Column(Modifier.fillMaxSize().background(Background).safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp)) {
         Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
-            Text("Voice", modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+            Text("Chat", modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             StatusChip(status)
         }
         Spacer(Modifier.height(8.dp))
@@ -166,7 +158,7 @@ fun VoiceScreen(viewModel: VoiceViewModel, onBack: () -> Unit, initialCommand: S
         Spacer(Modifier.height(16.dp))
         GlassCard(Modifier.fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = onDeviceOnly, onCheckedChange = { onDeviceOnly = it }, enabled = !active)
+                Checkbox(checked = onDeviceOnly, onCheckedChange = setDeviceOnly, enabled = !active)
                 Column {
                     Text("On-device recognition only", style = MaterialTheme.typography.titleSmall)
                     Text("Requires a supported Android 12+ service and language.", color = Muted, style = MaterialTheme.typography.bodySmall)

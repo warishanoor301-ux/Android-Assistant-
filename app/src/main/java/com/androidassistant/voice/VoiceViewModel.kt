@@ -25,6 +25,7 @@ data class VoiceState(
     val phase: RecognitionPhase = RecognitionPhase.IDLE,
     val transcript: String = "",
     val isFinal: Boolean = false,
+    val resultSequence: Long = 0,
     val message: String = "Tap Start listening when you are ready.",
     val ttsReady: Boolean = false,
     val speaking: Boolean = false,
@@ -103,6 +104,8 @@ class VoiceViewModel(application: Application) : AndroidViewModel(application) {
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                 putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+                // A hint; recognizer services may ignore it or apply their own end-of-speech rules.
+                putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2000L)
                 if (onDeviceOnly) putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
                 putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
             }
@@ -128,7 +131,7 @@ class VoiceViewModel(application: Application) : AndroidViewModel(application) {
         override fun onResults(results: Bundle?) {
             if (id != session) return
             val text = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty().trim()
-            state.update { it.copy(transcript = text, isFinal = text.isNotEmpty()) }
+            state.update { it.copy(transcript = text, isFinal = text.isNotEmpty(), resultSequence = it.resultSequence + 1) }
             finishSession(id, if (text.isEmpty()) "No speech was recognized. Try again." else "Transcript ready. You can read it aloud.")
         }
         override fun onPartialResults(partialResults: Bundle?) {

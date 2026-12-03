@@ -12,3 +12,6 @@
 *.aab
 *.jks
 *.keystore
+
+# Project-specific Firebase configuration
+app/google-services.json

@@ -28,3 +28,7 @@ Navigation will be chosen as screens become functional. Avoid enabling navigatio
 ## UI refresh 0.6.0 status
 
 A first Compose translation of the approved concept is present: four-step onboarding, Home hero and functional quick-command drafts, floating Home/Voice/Apps/Settings navigation, manual Voice with the selected orb artwork and local result cards, privacy information, and updated theme/rounded controls. This is not the full design: no overlay, wake word, history, Urdu/RTL localization, conversation recording/playback, attach feature, shared-element animation, light theme or Rive/Lottie assets have been implemented. System RTL layout support alone is not Urdu command support. The orb artwork is decorative, with a simple state-driven scale transition; microphone status comes from recognition state. Android build and visual/accessibility testing are still required.
+
+## Update 0.7.0 — unverified
+
+Home now hosts manual voice; navigation opens Chat, History and Profile, with settings behind the gear. History is opt-in local Room storage. The optional overlay is a manual shortcut, not the voice-activated overlay in the concept. Firebase signup/sign-in requires the student's own Firebase configuration. No wake models, background listening or voice-triggered popup exist yet. See `WAKE-AND-PROFILE.md` and `TESTING.md` for limits and device checks.

@@ -10,6 +10,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.androidassistant.data.preferences.OnboardingPreferences
 import com.androidassistant.device.DeviceViewModel
+import com.androidassistant.history.HistoryViewModel
+import com.androidassistant.commands.CommandViewModel
+import com.androidassistant.ui.screens.HistoryScreen
+import com.androidassistant.ui.screens.ProfileScreen
 import com.androidassistant.ui.screens.DeviceScreen
 import com.androidassistant.ui.screens.HomeScreen
 import com.androidassistant.ui.screens.OnboardingScreen
@@ -29,9 +33,9 @@ class MainActivity : ComponentActivity() {
             AndroidAssistantTheme {
                 val completed by preferences.completed.collectAsStateWithLifecycle(initialValue = null)
                 val scope = rememberCoroutineScope()
+                val onDeviceOnly by preferences.onDeviceOnly.collectAsStateWithLifecycle(initialValue = true)
                 var screen by rememberSaveable { mutableStateOf("home") }
-                var commandDraft by rememberSaveable { mutableStateOf("") }
-                BackHandler(enabled = screen != "home" && completed == true) { screen = if (screen == "privacy") "settings" else "home" }
+                BackHandler(enabled = screen != "home" && completed == true) { screen = if (screen == "privacy" || screen == "device") "settings" else "home" }
                 when (completed) {
                     null -> SplashScreen()
                     false -> OnboardingScreen(onGetStarted = {
@@ -41,6 +45,9 @@ class MainActivity : ComponentActivity() {
                         "settings" -> SettingsScreen(
                             onBack = { screen = "home" },
                             onPrivacy = { screen = "privacy" },
+                            onApps = { screen = "device" },
+                            onDeviceOnly = onDeviceOnly,
+                            setDeviceOnly = { value -> scope.launch { preferences.setOnDeviceOnly(value) } },
                             onShowOnboarding = {
                                 scope.launch {
                                     preferences.setCompleted(false)
@@ -48,16 +55,22 @@ class MainActivity : ComponentActivity() {
                                 }
                             },
                         )
+                        "history" -> { val history: HistoryViewModel = viewModel(); HistoryScreen(history, onBack = { screen = "home" }) }
+                        "profile" -> ProfileScreen(onBack = { screen = "home" })
                         "privacy" -> PrivacyScreen(onBack = { screen = "settings" })
                         "voice" -> {
                             val voiceViewModel: VoiceViewModel = viewModel()
-                            VoiceScreen(viewModel = voiceViewModel, onBack = { screen = "home" }, initialCommand = commandDraft, onCommandConsumed = { commandDraft = "" })
+                            VoiceScreen(viewModel = voiceViewModel, onBack = { screen = "home" }, onDeviceOnly = onDeviceOnly, setDeviceOnly = { value -> scope.launch { preferences.setOnDeviceOnly(value) } })
                         }
                         "device" -> {
                             val deviceViewModel: DeviceViewModel = viewModel()
-                            DeviceScreen(viewModel = deviceViewModel, onBack = { screen = "home" })
+                            DeviceScreen(viewModel = deviceViewModel, onBack = { screen = "settings" })
                         }
-                        else -> HomeScreen(onSettings = { screen = "settings" }, onVoice = { screen = "voice" }, onDevice = { screen = "device" }, onCommand = { commandDraft = it; screen = "voice" })
+                        else -> {
+                            val voice: VoiceViewModel = viewModel()
+                            val commands: CommandViewModel = viewModel()
+                            HomeScreen(voice = voice, commands = commands, onDeviceOnly = onDeviceOnly, onSettings = { screen = "settings" }, onChat = { screen = "voice" }, onHistory = { screen = "history" }, onProfile = { screen = "profile" })
+                        }
                     }
                 }
             }

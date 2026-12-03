@@ -75,10 +75,10 @@ fun PrivacyScreen(onBack: () -> Unit) {
         GlassCard(Modifier.fillMaxWidth()) {
             Text("Your data", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(8.dp))
-            Text("Commands and transcripts stay in app memory and are not saved as history. Your device's speech service may have its own privacy practices.", color = Muted, style = MaterialTheme.typography.bodyMedium)
+            Text("History is optional and stored locally. Speech services may have their own privacy practices.", color = Muted, style = MaterialTheme.typography.bodyMedium)
         }
         Spacer(Modifier.height(24.dp))
-        Text("Overlay, wake word, notifications and history are not implemented yet.", color = Muted, style = MaterialTheme.typography.bodySmall)
+        Text("Wake word and background listening are not implemented.", color = Muted, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(24.dp))
     }
 }

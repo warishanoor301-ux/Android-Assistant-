@@ -3,6 +3,14 @@ package com.androidassistant.commands
 import android.app.Application
 import com.androidassistant.device.DeviceActions
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.androidassistant.data.preferences.OnboardingPreferences
+import com.androidassistant.history.HistoryDatabase
+import com.androidassistant.history.HistoryEntry
+import com.androidassistant.history.redactDigitSequences
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -10,8 +18,10 @@ import kotlinx.coroutines.flow.update
 
 data class CommandState(val input: String = "", val result: CommandResult? = null)
 
-/** No history or command text is persisted. */
+/** Command results are optionally stored locally when history is enabled. */
 class CommandViewModel(application: Application) : AndroidViewModel(application) {
+    private val preferences = OnboardingPreferences(application)
+    private val history = HistoryDatabase.get(application).history()
     private val deviceActions = DeviceActions(application)
     private val executor = CommandExecutor(CommandRouter(), AndroidDeviceInfo(application))
     private val state = MutableStateFlow(CommandState())
@@ -57,6 +67,20 @@ class CommandViewModel(application: Application) : AndroidViewModel(application)
             }
         }
         state.update { it.copy(result = result) }
+        // Best-effort digit redaction; history is disabled by default and requires opt-in.
+        viewModelScope.launch {
+            try {
+                if (preferences.historyEnabled.first()) {
+                    val safeCommand = redactDigitSequences(input).take(512)
+                    val safeResponse = redactDigitSequences(result.response).take(1024)
+                    history.insert(HistoryEntry(command = safeCommand, response = safeResponse, category = result.kind.name))
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                // Failure to save history must never prevent a device action.
+            }
+        }
     }
 
     fun clear() { state.value = CommandState() }
