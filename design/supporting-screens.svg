@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1160" viewBox="0 0 1700 1160" role="img" aria-labelledby="title desc"><title id="title">Assistant supporting screen concepts</title><desc id="desc">Design study for onboarding, permissions, settings, floating overlay, and error states. These are not implemented features.</desc><defs><radialGradient id="glow"><stop stop-color="#00e5c7" stop-opacity=".34"/><stop offset="1" stop-color="#00e5c7" stop-opacity="0"/></radialGradient><linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ccfff5" stop-opacity=".85"/><stop offset=".27" stop-color="#22d3ee" stop-opacity=".38"/><stop offset=".75" stop-color="#00e5c7" stop-opacity=".18"/><stop offset="1" stop-color="#a5fff2" stop-opacity=".65"/></linearGradient></defs><rect width="1700" height="1160" fill="#8de5d8"/>
+<text x="55" y="58" fill="#07352f" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="27" text-anchor="start">ASSISTANT / SUPPORTING SCREENS</text>
+<text x="56" y="86" fill="#24554e" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="14" text-anchor="start">Concept only · no implied implementation or granted permissions</text>
+<rect x="52" y="128" width="290" height="645" rx="26" fill="#05171c" stroke="#23474a" stroke-width="1"/>
+<text x="72" y="156" fill="#e7f6f3" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="10" text-anchor="start">9:41</text>
+<text x="302" y="156" fill="#a8c9c8" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="9" text-anchor="start">●</text>
+<text x="76" y="200" fill="#00e5c7" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="10" text-anchor="start">INTRODUCTION</text>
+<circle cx="197" cy="308" r="80" fill="url(#glow)"/><circle cx="197" cy="308" r="40" fill="url(#orb)" stroke="#8dfff3" stroke-opacity=".72"/><ellipse cx="187.0" cy="293.6" rx="16.0" ry="5.6000000000000005" fill="#ffffff" opacity=".25" transform="rotate(-30 187.0 293.6)"/>
+<text x="197" y="421" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="22" text-anchor="middle">Your phone,</text>
+<text x="197" y="448" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="22" text-anchor="middle">your control.</text>
+<text x="197" y="486" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="11" text-anchor="middle">Local tasks, when available.</text>
+<text x="197" y="505" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="11" text-anchor="middle">You choose when to listen.</text>
+<text x="197" y="596" fill="#00e5c7" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="14" text-anchor="middle">●  ○  ○  ○</text>
+<rect x="76" y="642" width="242" height="42" rx="20" fill="#00e5c7" stroke="#00e5c7" stroke-width="1"/>
+<text x="197.0" y="669" fill="#00332d" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="13" text-anchor="middle">Continue</text>
+<text x="197" y="715" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="11" text-anchor="middle">Skip introduction</text>
+<text x="52" y="804" fill="#07352f" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="17" text-anchor="start">01  ONBOARDING</text>
+<text x="52" y="825" fill="#24554e" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="11" text-anchor="start">4 steps · example welcome</text>
+<rect x="379" y="128" width="290" height="645" rx="26" fill="#05171c" stroke="#23474a" stroke-width="1"/>
+<text x="399" y="156" fill="#e7f6f3" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="10" text-anchor="start">9:41</text>
+<text x="629" y="156" fill="#a8c9c8" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="9" text-anchor="start">●</text>
+<text x="403" y="198" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="17" text-anchor="start">Permissions &amp; privacy</text>
+<text x="403" y="226" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="11" text-anchor="start">Enable only what you need.</text>
+<circle cx="524" cy="293" r="43" fill="none" stroke="#274348" stroke-width="6"/><path d="M 524 250 a 43 43 0 0 1 41 56" fill="none" stroke="#00e5c7" stroke-width="6" stroke-linecap="round"/>
+<text x="524" y="293" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="12" text-anchor="middle">Optional</text>
+<text x="524" y="310" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="middle">access</text>
+<rect x="401" y="366" width="246" height="64" rx="15" fill="#10282d" stroke="#2d464a" stroke-width="1"/>
+<text x="416" y="389" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="13" text-anchor="start">Microphone</text>
+<text x="416" y="409" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">For manual voice · Not enabled</text>
+<rect x="401" y="440" width="246" height="64" rx="15" fill="#10282d" stroke="#2d464a" stroke-width="1"/>
+<text x="416" y="463" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="13" text-anchor="start">Floating display</text>
+<text x="416" y="483" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">Optional · Not enabled</text>
+<rect x="401" y="514" width="246" height="64" rx="15" fill="#10282d" stroke="#2d464a" stroke-width="1"/>
+<text x="416" y="537" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="13" text-anchor="start">Notifications</text>
+<text x="416" y="557" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">For reminders · Not enabled</text>
+<text x="403" y="620" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">Access is controlled in Android.</text>
+<rect x="401" y="648" width="246" height="42" rx="20" fill="#00e5c7" stroke="#00e5c7" stroke-width="1"/>
+<text x="524.0" y="675" fill="#00332d" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="13" text-anchor="middle">Review access</text>
+<text x="379" y="804" fill="#07352f" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="17" text-anchor="start">02  PRIVACY</text>
+<text x="379" y="825" fill="#24554e" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="11" text-anchor="start">Status examples · no fake grants</text>
+<rect x="706" y="128" width="290" height="645" rx="26" fill="#05171c" stroke="#23474a" stroke-width="1"/>
+<text x="726" y="156" fill="#e7f6f3" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="10" text-anchor="start">9:41</text>
+<text x="956" y="156" fill="#a8c9c8" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="9" text-anchor="start">●</text>
+<text x="730" y="198" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="18" text-anchor="start">Settings</text>
+<text x="730" y="230" fill="#00e5c7" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="10" text-anchor="start">VOICE &amp; LANGUAGE</text>
+<rect x="728" y="248" width="246" height="60" rx="15" fill="#10282d" stroke="#2d464a" stroke-width="1"/>
+<text x="743" y="271" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="13" text-anchor="start">Language</text>
+<text x="743" y="291" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">English · change</text>
+<rect x="728" y="318" width="246" height="60" rx="15" fill="#10282d" stroke="#2d464a" stroke-width="1"/>
+<text x="743" y="341" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="13" text-anchor="start">Voice output</text>
+<text x="743" y="361" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">Device default</text>
+<rect x="728" y="388" width="246" height="60" rx="15" fill="#10282d" stroke="#2d464a" stroke-width="1"/>
+<text x="743" y="411" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="13" text-anchor="start">Wake word</text>
+<text x="743" y="431" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">Unavailable in this preview</text>
+<text x="730" y="484" fill="#00e5c7" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="10" text-anchor="start">PERSONALIZATION</text>
+<rect x="728" y="503" width="246" height="60" rx="15" fill="#10282d" stroke="#2d464a" stroke-width="1"/>
+<text x="743" y="526" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="13" text-anchor="start">Appearance</text>
+<text x="743" y="546" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">Dark · future light mode</text>
+<rect x="728" y="573" width="246" height="60" rx="15" fill="#10282d" stroke="#2d464a" stroke-width="1"/>
+<text x="743" y="596" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="13" text-anchor="start">Haptics</text>
+<text x="743" y="616" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">Off</text>
+<text x="730" y="690" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">Wake sensitivity &amp; battery tips</text>
+<text x="730" y="707" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">appear when wake detection exists.</text>
+<text x="706" y="804" fill="#07352f" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="17" text-anchor="start">03  SETTINGS</text>
+<text x="706" y="825" fill="#24554e" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="11" text-anchor="start">Controls shown only when supported</text>
+<rect x="1033" y="128" width="290" height="645" rx="26" fill="#05171c" stroke="#23474a" stroke-width="1"/>
+<text x="1053" y="156" fill="#e7f6f3" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="10" text-anchor="start">9:41</text>
+<text x="1283" y="156" fill="#a8c9c8" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="9" text-anchor="start">●</text>
+<text x="1057" y="201" fill="#91a8aa" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="13" text-anchor="start">Current app</text>
+<rect x="1055" y="236" width="246" height="220" rx="18" fill="#0b2126" stroke="#243c40" stroke-width="1"/>
+<text x="1071" y="268" fill="#6c888a" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="11" text-anchor="start">Your content stays visible</text>
+<rect x="1071" y="298" width="180" height="12" rx="6" fill="#183339" stroke="none" stroke-width="1"/>
+<rect x="1071" y="322" width="210" height="12" rx="6" fill="#183339" stroke="none" stroke-width="1"/>
+<rect x="1057" y="482" width="242" height="45" rx="22" fill="#10282d" stroke="#00e5c7" stroke-width="1"/>
+<circle cx="1082" cy="504" r="22" fill="url(#glow)"/><circle cx="1082" cy="504" r="11" fill="url(#orb)" stroke="#8dfff3" stroke-opacity=".72"/><ellipse cx="1079.25" cy="500.04" rx="4.4" ry="1.54" fill="#ffffff" opacity=".25" transform="rotate(-30 1079.25 500.04)"/>
+<text x="1102" y="509" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="11" text-anchor="start">Assistant · Tap to expand</text>
+<text x="1279" y="509" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="17" text-anchor="start">×</text>
+<rect x="1045" y="554" width="266" height="191" rx="20" fill="#10282d" stroke="#00e5c7" stroke-width="1"/>
+<circle cx="1077" cy="585" r="28" fill="url(#glow)"/><circle cx="1077" cy="585" r="14" fill="url(#orb)" stroke="#8dfff3" stroke-opacity=".72"/><ellipse cx="1073.5" cy="579.96" rx="5.6000000000000005" ry="1.9600000000000002" fill="#ffffff" opacity=".25" transform="rotate(-30 1073.5 579.96)"/>
+<text x="1101" y="583" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="13" text-anchor="start">Assistant</text>
+<text x="1101" y="603" fill="#00e5c7" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">Listening…</text>
+<text x="1276" y="584" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="18" text-anchor="start">×</text>
+<rect x="1060" y="618" width="236" height="49" rx="12" fill="#17343a" stroke="#29484b" stroke-width="1"/>
+<text x="1073" y="648" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="12" text-anchor="start">Open WhatsApp</text>
+<text x="1063" y="689" fill="#00e5c7" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="14" text-anchor="start">▂  ▄  ▆  ▃  ▇  ▄  ▂</text>
+<text x="1256" y="718" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="11" text-anchor="start">Cancel</text>
+<text x="1033" y="804" fill="#07352f" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="17" text-anchor="start">04  OVERLAY</text>
+<text x="1033" y="825" fill="#24554e" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="11" text-anchor="start">Pill and expanded states illustrated</text>
+<rect x="1360" y="128" width="290" height="645" rx="26" fill="#05171c" stroke="#23474a" stroke-width="1"/>
+<text x="1380" y="156" fill="#e7f6f3" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="10" text-anchor="start">9:41</text>
+<text x="1610" y="156" fill="#a8c9c8" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="9" text-anchor="start">●</text>
+<text x="1384" y="198" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="18" text-anchor="start">Assistant</text>
+<text x="1384" y="228" fill="#00e5c7" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="10" text-anchor="start">NEEDS YOUR ATTENTION</text>
+<rect x="1382" y="248" width="246" height="88" rx="15" fill="#10282d" stroke="#2d464a" stroke-width="1"/>
+<text x="1397" y="271" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="13" text-anchor="start">Didn’t understand</text>
+<text x="1397" y="291" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">Try a shorter command.</text>
+<text x="1398" y="312" fill="#00e5c7" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">Try again   ·   Type instead</text>
+<rect x="1382" y="350" width="246" height="88" rx="15" fill="#10282d" stroke="#2d464a" stroke-width="1"/>
+<text x="1397" y="373" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="13" text-anchor="start">Microphone not available</text>
+<text x="1397" y="393" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">Check access or type a command.</text>
+<text x="1398" y="414" fill="#00e5c7" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">Review access</text>
+<rect x="1382" y="452" width="246" height="88" rx="15" fill="#10282d" stroke="#2d464a" stroke-width="1"/>
+<text x="1397" y="475" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="13" text-anchor="start">No recent commands</text>
+<text x="1397" y="495" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">History is off or empty.</text>
+<text x="1398" y="516" fill="#00e5c7" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">Manage history</text>
+<rect x="1382" y="554" width="246" height="88" rx="15" fill="#10282d" stroke="#2d464a" stroke-width="1"/>
+<text x="1397" y="577" fill="#f2fbf9" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="13" text-anchor="start">On-device voice unavailable</text>
+<text x="1397" y="597" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">Type, or choose a speech service.</text>
+<text x="1398" y="618" fill="#00e5c7" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">Voice options</text>
+<text x="1384" y="694" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">Each card is an alternative state,</text>
+<text x="1384" y="712" fill="#a8bec2" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="10" text-anchor="start">not a simultaneous dashboard.</text>
+<text x="1360" y="804" fill="#07352f" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="17" text-anchor="start">05  RECOVERY</text>
+<text x="1360" y="825" fill="#24554e" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="11" text-anchor="start">Empty / error state alternatives</text>
+<text x="55" y="907" fill="#07352f" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="16" text-anchor="start">SUPPORTING FLOWS</text>
+<text x="55" y="937" fill="#174e46" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="14" text-anchor="start">Onboarding: Welcome → Local-first explanation → Optional access → Optional wake preference (only when available).</text>
+<text x="55" y="964" fill="#174e46" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="14" text-anchor="start">Overlay: user opt-in → Android special access → small dismissible control → return to app or stop.</text>
+<text x="55" y="991" fill="#174e46" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="14" text-anchor="start">Display permission state truthfully; progress ring describes optional features, not a privacy score.</text>
+<text x="55" y="1035" fill="#24554e" font-family="DejaVu Sans, sans-serif" font-weight="normal" font-size="12" text-anchor="start">All examples are design concepts. Local speech, wake word, overlay, history and permissions differ by implementation.</text>
+</svg>
