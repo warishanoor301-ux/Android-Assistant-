@@ -24,3 +24,7 @@ Background `#0B1013`, surface `#151E23`, accent `#5ED7D1`, primary text `#E8F0F0
 14. **Privacy controls:** local history toggle, retention/deletion, online consent, wake listening and stop; planned as their respective features arrive.
 
 Navigation will be chosen as screens become functional. Avoid enabling navigation to placeholder screens. Treat the attached reference as general guidance, not a literal blueprint: do not use the cartoon mascot, crowded navigation, fake permission statuses, or unimplemented controls.
+
+## UI refresh 0.6.0 status
+
+A first Compose translation of the approved concept is present: four-step onboarding, Home hero and functional quick-command drafts, floating Home/Voice/Apps/Settings navigation, manual Voice with the selected orb artwork and local result cards, privacy information, and updated theme/rounded controls. This is not the full design: no overlay, wake word, history, Urdu/RTL localization, conversation recording/playback, attach feature, shared-element animation, light theme or Rive/Lottie assets have been implemented. System RTL layout support alone is not Urdu command support. The orb artwork is decorative, with a simple state-driven scale transition; microphone status comes from recognition state. Android build and visual/accessibility testing are still required.

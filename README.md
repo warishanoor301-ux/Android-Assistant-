@@ -46,3 +46,9 @@ A normal third-party Android app cannot control every phone function or bypass u
 - [Combined testing checklist and current status](docs/TESTING.md)
 
 The development sandbox has neither Java nor the Android SDK. **Gradle sync, compilation, unit tests, APK generation and device testing have not been run here.** Please run the checklist and share exact errors before the next phase.
+
+## UI refresh (0.6.0)
+
+The approved concept has been translated into a Compose UI refresh: glass-inspired Home cards, an aqua floating navigation bar, an original orb image cropped from the selected artwork, a Voice view with manual mic controls and local result cards, a four-step introduction, and a permissions/privacy information screen. Quick command chips open an editable command draft; they do not execute calls, alarms, or other actions automatically. Microphone permission, local command routing and clock confirmation are unchanged.
+
+The visual concepts are not a promise that every illustrated feature exists: overlay, wake word, saved history, contact-name calls, Urdu/Roman Urdu command recognition, shared-element transitions, playable audio and Lottie/Rive animations remain **unimplemented**. The orb has a simple state-driven scale transition, not a 3D animated engine. The app retains its name **Android Assistant**. No AI provider has been added. See `design/DESIGN-SPEC.md` for the original concept and `docs/TESTING.md` for the updated checklist.

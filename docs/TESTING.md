@@ -19,3 +19,17 @@ The current source is an **unverified offline-task preview**: onboarding, Compos
 9. Check manifest and system app permissions: microphone is the only runtime permission, `com.android.alarm.permission.SET_ALARM` is a normal clock-intent permission, and no INTERNET, CALL_PHONE, SEND_SMS, READ_CONTACTS or CAMERA permission is declared. Speech services and other launched apps have independent permissions and data practices. Check that commands and transcripts are not saved after process death; use clear controls.
 
 Record pass/fail, device/API, recognition/TTS service and logs/screenshots. Do not treat this checklist as results. If sync fails, share the full error before further feature work.
+
+## UI refresh 0.6.0 — awaiting Android Studio verification
+
+Source changes: navy-teal Compose theme; selected-artwork orb; four-step introduction; Home hero, working quick-command drafts and navigation; redesigned Voice/transcript/local-result layout; a permissions/privacy screen showing live microphone access; rounded phone/app controls. No extra microphone request occurs during onboarding or while opening the Voice screen. Local execution still requires tapping **Run locally**, and timed alarm/timer requests still require confirmation. No overlay, wake word, history, AI provider, Urdu language implementation, or actual shared-element/Lottie/Rive animation was added.
+
+The development environment still has no Java or Android SDK. **No Gradle sync, build, unit tests, emulator, screenshot, TalkBack or real-device tests have been run.** On the student's machine, open Android Studio using JDK 17 or 21, sync, run `./gradlew testDebugUnitTest`, then build and run the debug APK. Record any exact errors.
+
+Additional UI test cases:
+1. Fresh install: navigate all four onboarding steps, Back and Skip. Reopen, and use Settings → Show introduction. No permission request should appear until Voice → microphone.
+2. On Home, test all available bottom-nav items, feature cards and quick chips. A quick chip must only fill an editable draft; verify no call/clock/settings action occurs until Run locally. No History navigation is shown because history does not exist.
+3. Voice screen: try mic permission allow/deny, on-device checkbox, cancel, typed input, keyboard icon, transcript-to-command, read aloud/stop and result clear. Test silence, backgrounding, device rotation, Back, a long transcript and missing speech engine. The state chip must never say Listening before the recognizer reports it.
+4. Verify `set alarm for 7:30 am` and a timer show confirmation and Cancel does nothing; confirm launches the clock app and check/delete test alarms. Call/text must open system apps without silently placing/sending. Verify offline tasks and phone/app settings still work.
+5. Settings → Permissions & privacy: check microphone state matches Android settings, revoke/grant in system settings and return; status should update. Alarm info must not imply success. No unimplemented permission should be requested.
+6. Test API 26 and a recent Android device, small and large screens, landscape, 200% system font, keyboard insets, TalkBack and Android RTL layout. Check that text is not clipped, controls remain reachable and icon descriptions are accurate. Orb is decorative, not a substitute for state text.
