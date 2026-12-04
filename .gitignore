@@ -1,0 +1,15 @@
+# Build / IDE
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Local artifacts
+WorldRecipesBox.zip
+.DS_Store
