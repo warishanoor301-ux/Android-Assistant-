@@ -2,15 +2,22 @@ package com.worldrecipes.box.data
 
 import android.content.Context
 import com.worldrecipes.box.data.local.AppDatabase
+import com.worldrecipes.box.data.local.toEntity
+import com.worldrecipes.box.data.local.toRecipe
+import com.worldrecipes.box.data.model.Country
 import com.worldrecipes.box.data.model.Difficulty
+import com.worldrecipes.box.data.model.FoodCategory
 import com.worldrecipes.box.data.model.Recipe
 import com.worldrecipes.box.data.remote.MealDbClient
+import com.worldrecipes.box.data.remote.toRecipe
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Single source of truth.
@@ -20,28 +27,28 @@ import kotlinx.coroutines.launch
  */
 object RecipeRepository {
 
-    lateinit var db: AppDatabase
-        private set
-
-    private val api = MealDbClient.api
+    private var db: AppDatabase? = null
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val api by lazy { MealDbClient.api }
 
     private val _savedIds = MutableStateFlow<Set<String>>(emptySet())
     val savedIds: StateFlow<Set<String>> = _savedIds.asStateFlow()
 
     private val _savedRecipes = MutableStateFlow<List<Recipe>>(emptyList())
-    val savedRecipes: StateFlow<List<Recipe>> = _savedRecipes
+    val savedRecipes: StateFlow<List<Recipe>> = _savedRecipes.asStateFlow()
 
-    val countries = SampleData.countries
-    val categories = SampleData.categories
-    private val catalog = SampleData.catalog
+    private val catalog: List<Recipe> get() = SampleData.catalog
 
-    // In-memory cache of any recipe the UI has shown (so Save works for live items too).
-    private val seen = mutableMapOf<String, Recipe>()
+    // Cache of every recipe the UI has shown (so Save works for live TheMealDB items too).
+    private val seen = ConcurrentHashMap<String, Recipe>()
 
     fun init(context: Context) {
         db = AppDatabase.get(context)
-        CoroutineScope(Dispatchers.IO).launch { refreshSaved() }
+        scope.launch { refreshSaved() }
     }
+
+    fun countries(): List<Country> = SampleData.countries
+    fun categories(): List<FoodCategory> = SampleData.categories
 
     fun remember(r: Recipe) { seen[r.id] = r }
 
@@ -52,7 +59,8 @@ object RecipeRepository {
     fun recipesByCategory(categoryId: String): List<Recipe> =
         catalog.filter { it.categoryId == categoryId }
 
-    fun recipeById(id: String): Recipe? = seen[id] ?: catalog.find { it.id == id }
+    fun recipeById(id: String): Recipe? =
+        seen[id] ?: catalog.find { it.id == id } ?: _savedRecipes.value.find { it.id == id }
 
     fun randomDishes(n: Int = 10): List<Recipe> = catalog.shuffled().take(n)
 
@@ -62,15 +70,16 @@ object RecipeRepository {
         maxTime: Int? = null,
         categoryIds: Set<String> = emptySet()
     ): List<Recipe> = catalog.filter { r ->
-        (query.isBlank() || r.name.contains(query, true)) &&
+        (query.isBlank() || r.name.contains(query, ignoreCase = true)) &&
         (difficulty == null || r.difficulty == difficulty) &&
         (maxTime == null || r.cookingTimeMinutes <= maxTime) &&
         (categoryIds.isEmpty() || categoryIds.contains(r.categoryId))
     }
 
     // ---- Saved (Room) ----
-    private fun refreshSaved() {
-        val list = db.savedDao().all().map { it.toRecipe() }
+    private suspend fun refreshSaved() {
+        val dao = db?.savedDao() ?: return
+        val list = dao.all().map { it.toRecipe() }
         _savedRecipes.value = list
         _savedIds.value = list.map { it.id }.toSet()
     }
@@ -78,10 +87,11 @@ object RecipeRepository {
     fun isSaved(id: String) = _savedIds.value.contains(id)
 
     fun toggleSave(id: String) {
-        val r = seen[id] ?: catalog.find { it.id == id } ?: return
-        CoroutineScope(Dispatchers.IO).launch {
-            val dao = db.savedDao()
-            if (dao.byId(id) != null) dao.delete(r.toEntity()) else dao.insert(r.toEntity())
+        val r = recipeById(id) ?: return
+        scope.launch {
+            val dao = db?.savedDao() ?: return@launch
+            val existing = dao.byId(id)
+            if (existing != null) dao.delete(existing) else dao.insert(r.toEntity())
             refreshSaved()
         }
     }
@@ -90,15 +100,18 @@ object RecipeRepository {
     suspend fun loadRandomDishes(n: Int = 10): List<Recipe> = try {
         val cats = listOf("Dessert", "Seafood", "Chicken", "Vegetarian", "Beef", "Pasta")
         val meals = cats.flatMap { api.filterByCategory(it).meals.orEmpty() }
-        meals.shuffled().take(n).map { it.toRecipe() }
+        val list = meals.shuffled().take(n).map { it.toRecipe() }
+        list.forEach { remember(it) }
+        list.ifEmpty { randomDishes(n) }
     } catch (e: Exception) {
         randomDishes(n)
     }
 
     suspend fun loadCountryLive(countryId: String): List<Recipe> {
-        val area = countries.find { it.id == countryId }?.mealDbArea ?: return emptyList()
+        val area = countries().find { it.id == countryId }?.mealDbArea ?: return emptyList()
         return try {
             api.filterByArea(area).meals.orEmpty().map { it.toRecipe(countryId) }
+                .also { list -> list.forEach { remember(it) } }
         } catch (e: Exception) {
             emptyList()
         }
@@ -110,6 +123,7 @@ object RecipeRepository {
         return try {
             api.lookup(tdbId).meals?.firstOrNull()?.toRecipe(base.countryId)
                 ?.copy(id = base.id, countryId = base.countryId, categoryId = base.categoryId)
+                ?.also { remember(it) }
                 ?: base
         } catch (e: Exception) {
             base

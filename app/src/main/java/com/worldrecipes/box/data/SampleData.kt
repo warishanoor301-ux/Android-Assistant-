@@ -2,6 +2,8 @@ package com.worldrecipes.box.data
 
 import com.worldrecipes.box.data.model.*
 
+object SampleData {
+
 // ---------------------------------------------------------------------------
 // 13 COUNTRIES  (mealDbArea = TheMealDB area name, null if not available)
 // ---------------------------------------------------------------------------
@@ -119,4 +121,5 @@ val catalog: List<Recipe> = buildList {
             repeat(10) { i -> add(buildRecipe(c.id, c.name, cat.id, pool[i])) }
         }
     }
+}
 }
