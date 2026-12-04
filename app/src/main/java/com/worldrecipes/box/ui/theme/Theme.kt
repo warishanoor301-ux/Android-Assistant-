@@ -8,16 +8,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 // ---- Warm Organic Culinary palette (solid colors, NO gradients) ----
-val CreamWhite = Color(0xFFF9F1)
-val Terracotta = Color(0xC96F4A)
-val SageGreen  = Color(0x87977A)
-val DeepOlive  = Color(0x394B35)
-val WarmBeige  = Color(0xEDE1D1)
-val SoftCoral  = Color(0xE99A7B)
+val CreamWhite = Color(0xFFFFF9F1)
+val Terracotta = Color(0xFFC96F4A)
+val SageGreen  = Color(0xFF87977A)
+val DeepOlive  = Color(0xFF394B35)
+val WarmBeige  = Color(0xFFEDE1D1)
+val SoftCoral  = Color(0xFFE99A7B)
 
-val DarkBg      = Color(0x2A2420)
-val DarkSurface = Color(0x3A322C)
-val DarkText    = Color(0xF3EADF)
+val DarkBg      = Color(0xFF2A2420)
+val DarkSurface = Color(0xFF3A322C)
+val DarkText    = Color(0xFFF3EADF)
 
 enum class ThemeColor { TERRA, SAGE, OLIVE }
 

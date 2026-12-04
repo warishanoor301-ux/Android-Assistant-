@@ -63,7 +63,7 @@ fun InfoBanner(onViewAll: () -> Unit) {
 }
 
 @Composable
-fun FilterChip(text: String, selected: Boolean, onClick: () -> Unit) {
+fun AppFilterChip(text: String, selected: Boolean, onClick: () -> Unit) {
     AssistChip(
         onClick = onClick,
         label = { Text(text) },

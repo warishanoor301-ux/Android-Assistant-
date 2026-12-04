@@ -46,7 +46,7 @@ fun CountryScreen(countryId: String, onOpenRecipe: (String) -> Unit) {
             Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            cats.forEach { cat -> FilterChip(cat.name, false) {} }
+            cats.forEach { cat -> AppFilterChip(cat.name, false) {} }
         }
 
         // Each category = a horizontally scrollable row of dishes

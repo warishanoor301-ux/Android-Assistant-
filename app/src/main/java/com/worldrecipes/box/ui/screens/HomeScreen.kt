@@ -18,6 +18,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.worldrecipes.box.data.RecipeRepository
 import com.worldrecipes.box.data.model.Difficulty
 import com.worldrecipes.box.ui.components.*
+import com.worldrecipes.box.viewmodel.HomeViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -67,14 +68,14 @@ fun HomeScreen(
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             difficultyOptions.forEach { (d, label) ->
-                FilterChip(label, diff == d) { diff = if (diff == d) null else d }
+                AppFilterChip(label, diff == d) { diff = if (diff == d) null else d }
             }
         }
         Spacer(Modifier.height(8.dp))
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             timeOptions.forEach { (t, label) ->
-                FilterChip(label, maxTime == t) { maxTime = if (maxTime == t) null else t }
+                AppFilterChip(label, maxTime == t) { maxTime = if (maxTime == t) null else t }
             }
         }
 

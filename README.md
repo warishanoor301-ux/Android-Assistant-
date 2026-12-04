@@ -35,9 +35,13 @@ real food photography).
 - **MVVM** — `HomeViewModel` + Composables with `LaunchedEffect` for live data
 
 ## How to run
-1. Open this folder in **Android Studio** (Hedgehog / Iguana or newer).
-2. Let Gradle sync (internet needed for dependencies + recipe photos).
-3. Run on an emulator/device.
+1. Extract the zip. **Important:** open the folder that directly contains
+   `settings.gradle`, `build.gradle`, `gradlew` and `app/`.
+   Windows often extracts to `Android-Assistant--main\Android-Assistant--main\`,
+   so open the **inner** folder, not the outer one.
+2. Android Studio → **File → Open** → select that folder → **Trust Project**.
+3. Wait for **Gradle sync** to finish (uses the included Gradle 8.9 wrapper; internet needed).
+4. Pick the **app** run configuration → ▶️ Run on an emulator or device.
 
 ## Project structure
 ```
