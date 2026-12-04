@@ -2,66 +2,91 @@ package com.worldrecipes.box.data.local
 
 import android.content.Context
 import androidx.room.*
-import com.worldrecipes.box.data.model.Difficulty
-import com.worldrecipes.box.data.model.Recipe
+import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "saved")
-data class SavedRecipeEntity(
-    @PrimaryKey val id: String,
-    val countryId: String,
-    val categoryId: String,
-    val name: String,
-    val imageUrl: String,
-    val ingredients: String,   // joined with "||"
-    val procedure: String,     // joined with "||"
-    val cookingTimeMinutes: Int,
-    val difficulty: String,
-    val tips: String,          // joined with "||"
-    val makeHealthy: String,
-    val calories: Int,
-    val mealDbId: String?
+data class SavedEntity(
+    @PrimaryKey val recipeId: String,
+    val savedAt: Long
 )
 
-fun Recipe.toEntity() = SavedRecipeEntity(
-    id = id, countryId = countryId, categoryId = categoryId, name = name,
-    imageUrl = imageUrl,
-    ingredients = ingredients.joinToString("||"),
-    procedure = procedure.joinToString("||"),
-    cookingTimeMinutes = cookingTimeMinutes,
-    difficulty = difficulty.name,
-    tips = tips.joinToString("||"),
-    makeHealthy = makeHealthy, calories = calories, mealDbId = mealDbId
+@Entity(tableName = "recent")
+data class RecentEntity(
+    @PrimaryKey val recipeId: String,
+    val viewedAt: Long
 )
 
-fun SavedRecipeEntity.toRecipe() = Recipe(
-    id = id, countryId = countryId, categoryId = categoryId, name = name,
-    imageUrl = imageUrl,
-    ingredients = ingredients.split("||").filter { it.isNotBlank() },
-    procedure = procedure.split("||").filter { it.isNotBlank() },
-    cookingTimeMinutes = cookingTimeMinutes,
-    difficulty = runCatching { Difficulty.valueOf(difficulty) }.getOrDefault(Difficulty.MEDIUM),
-    tips = tips.split("||").filter { it.isNotBlank() },
-    makeHealthy = makeHealthy, calories = calories, mealDbId = mealDbId
+@Entity(tableName = "plan", indices = [Index("epochDay")])
+data class PlanEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val epochDay: Long,
+    val slot: String,
+    val recipeId: String
 )
 
 @Dao
 interface SavedDao {
-    @Query("SELECT * FROM saved")
-    suspend fun all(): List<SavedRecipeEntity>
+    @Query("SELECT * FROM saved ORDER BY savedAt DESC")
+    fun observe(): Flow<List<SavedEntity>>
 
-    @Query("SELECT * FROM saved WHERE id = :id")
-    suspend fun byId(id: String): SavedRecipeEntity?
+    @Query("SELECT COUNT(*) FROM saved WHERE recipeId = :id")
+    suspend fun count(id: String): Int
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(e: SavedRecipeEntity)
+    suspend fun insert(e: SavedEntity)
 
-    @Delete
-    suspend fun delete(e: SavedRecipeEntity)
+    @Query("DELETE FROM saved WHERE recipeId = :id")
+    suspend fun delete(id: String)
 }
 
-@Database(entities = [SavedRecipeEntity::class], version = 1, exportSchema = false)
+@Dao
+interface RecentDao {
+    @Query("SELECT * FROM recent ORDER BY viewedAt DESC LIMIT 20")
+    fun observe(): Flow<List<RecentEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(e: RecentEntity)
+
+    @Query("DELETE FROM recent WHERE recipeId NOT IN (SELECT recipeId FROM recent ORDER BY viewedAt DESC LIMIT 20)")
+    suspend fun trim()
+
+    @Query("DELETE FROM recent")
+    suspend fun clear()
+}
+
+@Dao
+interface PlanDao {
+    @Query("SELECT * FROM plan WHERE epochDay BETWEEN :from AND :to ORDER BY epochDay, id")
+    fun observeRange(from: Long, to: Long): Flow<List<PlanEntity>>
+
+    @Query("SELECT COUNT(*) FROM plan")
+    fun observeCount(): Flow<Int>
+
+    @Query("SELECT * FROM plan WHERE epochDay BETWEEN :from AND :to")
+    suspend fun range(from: Long, to: Long): List<PlanEntity>
+
+    @Insert
+    suspend fun insert(e: PlanEntity)
+
+    @Insert
+    suspend fun insertAll(list: List<PlanEntity>)
+
+    @Query("DELETE FROM plan WHERE id = :id")
+    suspend fun delete(id: Long)
+
+    @Query("DELETE FROM plan WHERE epochDay = :day")
+    suspend fun clearDay(day: Long)
+}
+
+@Database(
+    entities = [SavedEntity::class, RecentEntity::class, PlanEntity::class],
+    version = 2,
+    exportSchema = false
+)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun savedDao(): SavedDao
+    abstract fun recentDao(): RecentDao
+    abstract fun planDao(): PlanDao
 
     companion object {
         @Volatile private var INSTANCE: AppDatabase? = null

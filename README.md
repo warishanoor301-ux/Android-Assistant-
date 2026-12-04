@@ -1,22 +1,21 @@
-# World Recipes Box 🌍🍲
+# World Recipes Box
 
 An international recipe discovery app built with **Kotlin + Jetpack Compose (Material 3)**,
 **MVVM** architecture, and the **Warm Organic** UI/UX theme (solid colors, no gradients,
 real food photography).
 
-## Features
-- **Home** — country chips, filter bar (Difficulty / Time / Party / BBQ / Breakfast…),
-  info banner "View All", **Random Dishes** (real photos from TheMealDB live API).
-- **Country** — categories as left-to-right scrollable rows (Breakfast, Lunch, Dinner,
-  Healthy, Fast Food, Sweets, Ice Cream, Lazy Foods, Street Foods, BBQ, Beverages, Traditional),
-  each row a horizontal list of dishes (**≥10 dishes per category per country** guaranteed).
-  Plus a **"Live — real photos"** section powered by TheMealDB for supported countries.
-- **Categories** (bottom tab) — grid of all categories with dish counts.
-- **Recipe Detail** — REAL food photo, ingredients, step-by-step procedure, cooking time,
-  difficulty, **Tips & Tricks**, and a **"How to Make It Healthy"** section. Save + Share.
-- **Saved** (bottom tab) — bookmarked recipes, **persisted with Room DB** (survives restarts).
-- **Profile** (bottom tab) — **Theme section** (Light/Dark + Terracotta/Sage/Olive swatches),
-  English/Urdu language toggle.
+## Features (v2.0)
+- **13 countries x 30+ famous dishes each (408 dishes)**: Pakistan, India, Turkey, China, Korea, Uzbekistan, Afghanistan, Italy, France, Japan, Thailand, Spain, Mexico
+- **12 categories**: Breakfast, Lunch, Dinner, Healthy, Fast Food, Sweets, Ice Cream, Lazy, Street Food, BBQ, Beverages, Traditional
+- **Home**: dish of the day, search bar, category shortcuts, country cards with real dish photos, Recently viewed, Random picks (each shows its country)
+- **Search**: by name / ingredient, filter by category and country (crash-safe, lazy lists)
+- **Category screens**: filters for Difficulty, Cooking time, Country and Sort
+- **Country screens**: real signature-dish photo, flag, stats, dishes grouped by category
+- **Recipe detail**: real photo, country chip, time, difficulty, calories, ingredients checklist, method, tips, "How to make it healthy", save, share, add to planner
+- **Meal Planner** (bottom tab): month calendar, week strip, Breakfast/Lunch/Dinner/Snack slots, auto-plan week; stored in Room
+- **Saved** (Room), **Profile** with Dark mode and English/Urdu
+- **Brand mascot "Chef Zaiqa"** as launcher icon and in-app identity
+- No emojis: Material vector icons only. Two-colour palette: Terracotta #C96F4A + Cream #FFF9F1
 
 ## Real photos & data
 - Dish photos are loaded from the internet with **Coil** (`AsyncImage`).

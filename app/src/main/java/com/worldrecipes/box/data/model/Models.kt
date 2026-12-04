@@ -1,35 +1,49 @@
 package com.worldrecipes.box.data.model
 
-enum class Difficulty { EASY, MEDIUM, HARD }
+enum class Difficulty(val label: String) { EASY("Easy"), MEDIUM("Medium"), HARD("Hard") }
 
 data class Country(
     val id: String,
     val name: String,
-    val flag: String,
-    val bannerUrl: String,
-    /** TheMealDB area name, or null if not available (we use local seed data then). */
-    val mealDbArea: String? = null
+    /** ISO 3166 alpha-2 code, used to load the real flag image (flagcdn.com). */
+    val iso: String,
+    /** Wikipedia article of the country's signature dish (real photo on the country card). */
+    val signatureWiki: String,
+    val signatureDish: String,
+    val cuisineWiki: String,
+    val tagline: String
 )
 
 data class FoodCategory(
     val id: String,
     val name: String,
-    val icon: String
+    val code: Char
 )
 
 data class Recipe(
     val id: String,
     val countryId: String,
-    val categoryId: String,
     val name: String,
-    val imageUrl: String,            // REAL photo (Unsplash seed or TheMealDB live)
-    val ingredients: List<String>,
-    val procedure: List<String>,
+    val categories: Set<String>,
     val cookingTimeMinutes: Int,
     val difficulty: Difficulty,
-    val tips: List<String>,
-    val makeHealthy: String,         // "How to Make It Healthy" section
     val calories: Int,
-    /** When set, full details (ingredients/steps/photo) are fetched live from TheMealDB. */
-    val mealDbId: String? = null
+    val ingredients: List<String>,
+    /** Wikipedia article title used to fetch a REAL photo + short description. */
+    val wikiTitle: String
+) {
+    val primaryCategory: String get() = categories.firstOrNull() ?: "traditional"
+}
+
+/** Full detail shown on the recipe screen (real data when TheMealDB has the dish). */
+data class RecipeDetail(
+    val recipe: Recipe,
+    val about: String?,
+    val ingredients: List<String>,
+    val steps: List<String>,
+    val methodSource: String,
+    val tips: List<String>,
+    val healthy: List<String>
 )
+
+enum class MealSlot(val label: String) { BREAKFAST("Breakfast"), LUNCH("Lunch"), DINNER("Dinner"), SNACK("Snack") }

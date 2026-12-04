@@ -1,110 +1,125 @@
 package com.worldrecipes.box.ui.screens
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
+import com.worldrecipes.box.data.AppSettings
 import com.worldrecipes.box.data.RecipeRepository
-import com.worldrecipes.box.ui.theme.*
-import com.worldrecipes.box.viewmodel.SettingsViewModel
+import com.worldrecipes.box.ui.components.MascotAvatar
+import com.worldrecipes.box.ui.components.Pill
+import com.worldrecipes.box.ui.components.StatBox
+import com.worldrecipes.box.ui.theme.Cream
+import com.worldrecipes.box.ui.theme.tr
 
 @Composable
-fun ProfileScreen(settings: SettingsViewModel) {
-    val themeColor by settings.themeColor.collectAsState()
-    val dark by settings.dark.collectAsState()
-    val language by settings.language.collectAsState()
-    val savedCount by RecipeRepository.savedIds.collectAsState()
+fun ProfileScreen() {
+    val dark by AppSettings.dark.collectAsState()
+    val language by AppSettings.language.collectAsState()
+    val saved by remember { RecipeRepository.savedIds() }.collectAsState(initial = emptySet())
+    val planned by remember { RecipeRepository.plannedCount() }.collectAsState(initial = 0)
+    val recent by remember { RecipeRepository.recent() }.collectAsState(initial = emptyList())
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
-        // Header
-        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-            AsyncImage(
-                model = "https://source.unsplash.com/200x200/?chef,avatar",
-                contentDescription = "Avatar",
-                modifier = Modifier.size(64.dp).clip(CircleShape)
-            )
-            Spacer(Modifier.width(12.dp))
-            Column {
-                Text("Food Lover", style = MaterialTheme.typography.titleLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
-                Text("${savedCount.size} recipes saved", style = MaterialTheme.typography.bodyMedium)
-            }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 24.dp)) {
+        item {
+            Text(tr("Profile", "پروفائل"), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 18.dp, bottom = 14.dp))
         }
 
-        Spacer(Modifier.height(16.dp))
-
-        // Appearance / Theme section
-        Card(Modifier.fillMaxWidth(), shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp)) {
-            Column(Modifier.padding(16.dp)) {
-                Text("Appearance / Theme", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, fontSize = 16.sp)
-                Spacer(Modifier.height(8.dp))
-
-                Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Dark Mode")
-                    Switch(checked = dark, onCheckedChange = { settings.setDark(it) })
-                }
-
-                Spacer(Modifier.height(8.dp))
-                Text("Theme Color", fontSize = 14.sp)
-                Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    ThemeColor.values().forEach { tc ->
-                        val color = when (tc) {
-                            ThemeColor.TERRA -> Terracotta
-                            ThemeColor.SAGE -> SageGreen
-                            ThemeColor.OLIVE -> DeepOlive
-                        }
-                        val selected = themeColor == tc
-                        Box(
-                            Modifier.size(40.dp).clip(CircleShape).clickable { settings.setTheme(tc) },
-                            contentAlignment = androidx.compose.ui.Alignment.Center
-                        ) {
-                            Surface(color = color, shape = CircleShape,
-                                modifier = Modifier.size(if (selected) 38.dp else 30.dp),
-                                border = if (selected) androidx.compose.foundation.BorderStroke(3.dp, Color.Black) else null) {}
-                        }
+        // ---------- mascot card ----------
+        item {
+            Surface(color = MaterialTheme.colorScheme.primary, shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                    MascotAvatar(84.dp)
+                    Spacer(Modifier.width(16.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(tr("Hi, I'm Chef Zaiqa", "سلام، میں شیف ذائقہ ہوں"), color = Cream, style = MaterialTheme.typography.titleLarge)
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            tr("Your cooking buddy. Save dishes, plan your week and cook the world with me.",
+                                "آپ کا کچن دوست۔ ڈشز محفوظ کریں، ہفتے کا پلان بنائیں اور دنیا کے کھانے پکائیں۔"),
+                            color = Cream.copy(alpha = 0.9f), style = MaterialTheme.typography.bodyMedium
+                        )
                     }
                 }
             }
         }
 
-        Spacer(Modifier.height(16.dp))
+        // ---------- stats ----------
+        item {
+            Row(Modifier.fillMaxWidth().padding(vertical = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                StatBox(Icons.Rounded.Bookmark, "${saved.size}", tr("Saved", "محفوظ"), Modifier.weight(1f))
+                StatBox(Icons.Rounded.CalendarMonth, "$planned", tr("Planned", "پلان"), Modifier.weight(1f))
+                StatBox(Icons.Rounded.History, "${recent.size}", tr("Viewed", "دیکھی"), Modifier.weight(1f))
+            }
+        }
 
-        // Language
-        Card(Modifier.fillMaxWidth(), shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp)) {
-            Column(Modifier.padding(16.dp)) {
-                Text("Language", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, fontSize = 16.sp)
-                Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Button(onClick = { settings.setLanguage("en") },
-                        colors = ButtonDefaults.buttonColors(containerColor = if (language == "en") Terracotta else MaterialTheme.colorScheme.surface)) {
-                        Text("English")
+        // ---------- theme section ----------
+        item {
+            SettingsCard(Icons.Rounded.Palette, tr("Theme", "تھیم")) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.DarkMode, null, tint = MaterialTheme.colorScheme.primary)
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(tr("Dark mode", "ڈارک موڈ"), style = MaterialTheme.typography.titleSmall)
+                        Text(tr("Easy on the eyes at night", "رات کو آنکھوں کے لیے آرام دہ"), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Button(onClick = { settings.setLanguage("ur") },
-                        colors = ButtonDefaults.buttonColors(containerColor = if (language == "ur") Terracotta else MaterialTheme.colorScheme.surface)) {
-                        Text("اردو")
-                    }
+                    Switch(
+                        checked = dark, onCheckedChange = { AppSettings.setDark(it) },
+                        colors = SwitchDefaults.colors(checkedTrackColor = MaterialTheme.colorScheme.primary)
+                    )
                 }
             }
         }
 
-        Spacer(Modifier.height(16.dp))
-        Card(Modifier.fillMaxWidth(), shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp)) {
-            Column(Modifier.padding(16.dp)) {
-                Text("About", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, fontSize = 16.sp)
+        // ---------- language ----------
+        item {
+            Spacer(Modifier.height(12.dp))
+            SettingsCard(Icons.Rounded.Translate, tr("Language", "زبان")) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Pill("English", language == "en", { AppSettings.setLanguage("en") })
+                    Pill("اردو", language == "ur", { AppSettings.setLanguage("ur") })
+                }
                 Spacer(Modifier.height(6.dp))
-                Text("World Recipes Box — cook the world with real photos, ingredients and healthy tips.")
+                Text(tr("Menus and headings switch language. Dish names stay in English.",
+                    "مینو اور عنوانات بدل جاتے ہیں، ڈشز کے نام انگریزی میں رہتے ہیں۔"),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        Spacer(Modifier.height(24.dp))
+
+        // ---------- about ----------
+        item {
+            Spacer(Modifier.height(12.dp))
+            SettingsCard(Icons.Rounded.Info, tr("About", "ایپ کے بارے میں")) {
+                Text("World Recipes 2.0", style = MaterialTheme.typography.titleSmall)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "${RecipeRepository.all.size} dishes from ${RecipeRepository.countries.size} countries.\n" +
+                        "Photos and descriptions: Wikipedia. Recipes: TheMealDB (where available). Flags: flagcdn.com.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsCard(icon: ImageVector, title: String, content: @Composable ColumnScope.() -> Unit) {
+    Surface(color = MaterialTheme.colorScheme.surface, shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(18.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.width(10.dp))
+                Text(title, style = MaterialTheme.typography.titleMedium)
+            }
+            Spacer(Modifier.height(12.dp))
+            content()
+        }
     }
 }

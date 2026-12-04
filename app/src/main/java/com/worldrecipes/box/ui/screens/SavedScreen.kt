@@ -1,49 +1,45 @@
 package com.worldrecipes.box.ui.screens
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.worldrecipes.box.data.RecipeRepository
-import com.worldrecipes.box.ui.components.DishCard
-import com.worldrecipes.box.ui.components.SectionHeader
+import com.worldrecipes.box.ui.components.*
+import com.worldrecipes.box.ui.theme.tr
 
 @Composable
 fun SavedScreen(onOpenRecipe: (String) -> Unit) {
-    val saved by RecipeRepository.savedRecipes.collectAsState()
-    val savedIds by RecipeRepository.savedIds.collectAsState()
+    val saved by remember { RecipeRepository.savedRecipes() }.collectAsState(initial = emptyList())
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        SectionHeader("Saved Recipes")
-        if (saved.isEmpty()) {
-            Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) {
-                Text("No saved recipes yet.\nTap the heart on any dish to save it.", style = MaterialTheme.typography.bodyLarge)
-            }
-        } else {
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.fillMaxWidth().height((saved.size / 2 + 1) * 250.dp)
-            ) {
-                items(saved) { r ->
-                    DishCard(
-                        recipe = r,
-                        saved = savedIds.contains(r.id),
-                        onClick = { onOpenRecipe(r.id) },
-                        onToggleSave = { RecipeRepository.toggleSave(it) }
-                    )
-                }
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        item {
+            Column(Modifier.padding(top = 18.dp, bottom = 6.dp)) {
+                Text(tr("Saved recipes", "محفوظ ترکیبیں"), style = MaterialTheme.typography.headlineMedium)
+                Text("${saved.size} " + tr("saved", "محفوظ"), style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        Spacer(Modifier.height(16.dp))
+        if (saved.isEmpty()) {
+            item {
+                EmptyState(
+                    tr("Nothing saved yet", "ابھی کچھ محفوظ نہیں"),
+                    tr("Tap the bookmark on any dish and it will appear here.", "کسی بھی ڈش پر بک مارک دبائیں، وہ یہاں آ جائے گی۔")
+                )
+            }
+        } else {
+            items(saved, key = { it.id }) { r ->
+                DishRow(r, onClick = { onOpenRecipe(r.id) }, trailing = {
+                    BookmarkButton(true, { RecipeRepository.toggleSave(r.id) })
+                })
+            }
+        }
     }
 }
